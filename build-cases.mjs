@@ -4,8 +4,8 @@
 import fs from "node:fs";
 
 const DOMAIN = "https://asesorfy.app";
-const TODAY = "2026-09-17";
-const TODAY_TXT = "17 de septiembre de 2026";
+const TODAY = "2026-12-27";
+const TODAY_TXT = "27 de diciembre de 2026";
 const LAU = "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003";
 const CC = "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763";
 const MASC = "https://www.boe.es/eli/es/lo/2025/01/02/1/con";
@@ -15,79 +15,6 @@ const INE_IRAV = "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistic
 
 const pages = [
   /* ─────────────────────────── VIVIENDA HABITUAL ─────────────────────────── */
-  {
-    slug: "modelo-contrato-alquiler-vivienda-habitual", category: "Vivienda habitual",
-    title: "Modelo de contrato de alquiler de vivienda habitual 2026",
-    meta: "Modelo de contrato de alquiler de vivienda habitual conforme a la LAU: duración mínima, prórrogas, fianza, desistimiento e IRAV, explicado cláusula a cláusula.",
-    intro: "Un contrato de vivienda habitual se rige por reglas que no puedes cambiar aunque ambas partes firmen lo contrario. Este modelo las respeta, cita su base legal y te deja decidir solo lo que de verdad es negociable.",
-    key: "contrato-larga", product: "Contrato de larga duración", price: "Gratis", free: true,
-    law: "Ley 29/1994 de Arrendamientos Urbanos, especialmente arts. 9, 10, 11, 18, 20 y 36.", lawUrl: LAU,
-    context: [
-      "El arrendamiento de vivienda habitual es el único que la Ley de Arrendamientos Urbanos protege con reglas imperativas en favor del inquilino. El artículo 6 de la LAU dice que cualquier pacto que perjudique al arrendatario frente a lo previsto en el Título II es nulo. En la práctica significa que una cláusula puede estar firmada por las dos partes y no valer nada delante de un juez.",
-      "Eso cambia la forma de redactar el contrato. No se trata de proteger al propietario apretando cláusulas, porque las que aprietan de más se caen; se trata de dejar bien atados los puntos donde la ley sí admite pacto: la renta y su forma de pago, la duración inicial, el reparto de gastos, las garantías adicionales, el inventario y la necesidad de recuperar la vivienda.",
-      "La confusión más cara es firmar un contrato de temporada cuando lo que hay es una necesidad permanente de vivienda. Lo que determina el régimen aplicable no es el título del documento, sino el destino real del inmueble. Si el inquilino vive ahí de forma habitual, se aplica el Título II de la LAU con sus plazos mínimos, aunque el papel diga otra cosa."
-    ],
-    checklist: [
-      "Identidad completa de todas las partes, con DNI o NIE y domicilio para notificaciones",
-      "Dirección exacta, superficie y referencia catastral de la vivienda",
-      "Renta, día de pago, cuenta bancaria e índice de actualización aplicable",
-      "Duración inicial y si se pacta la necesidad de recuperar la vivienda (art. 9.3 LAU)",
-      "Importe de la fianza legal y, si la hay, de la garantía adicional",
-      "Inventario del mobiliario y estado de entrega, con fotos fechadas",
-      "Certificado de eficiencia energética en vigor"
-    ],
-    clauses: [
-      { t: "Destino como vivienda habitual", d: "Debe constar expresamente. Es lo que activa el régimen del Título II de la LAU y lo que evita discusiones posteriores sobre si el contrato era de temporada." },
-      { t: "Duración y prórrogas", d: "Aunque pactes un año, el contrato se prorroga por anualidades hasta cinco años, o siete si el arrendador es persona jurídica (art. 9.1 LAU). Superado ese plazo entra la prórroga tácita de hasta tres años más del art. 10.1." },
-      { t: "Renta y actualización", d: "La actualización anual solo procede si está pactada. En contratos firmados desde el 26 de mayo de 2023 la referencia es el IRAV que publica el INE, no el IPC." },
-      { t: "Fianza y garantía adicional", d: "La fianza legal es de una mensualidad (art. 36 LAU) y debe depositarse en el organismo de tu comunidad autónoma. La garantía adicional es otra cosa y tiene límites propios." },
-      { t: "Desistimiento del inquilino", d: "Puede irse pasados seis meses avisando con treinta días (art. 11 LAU). La indemnización de una mensualidad por año restante solo se puede exigir si figura en el contrato." },
-      { t: "Gastos y suministros", d: "Los suministros van a nombre del inquilino. Los gastos generales, comunidad e IBI incluidos, solo son repercutibles si se pactan por escrito y constan cuantificados (art. 20 LAU)." },
-      { t: "Conservación, obras y subarriendo", d: "El propietario conserva la habitabilidad; las pequeñas reparaciones del uso ordinario son del inquilino. El subarriendo y la cesión necesitan tu consentimiento escrito (art. 8 LAU)." },
-      { t: "Necesidad de recuperar la vivienda", d: "Si prevés necesitarla para ti o un familiar de primer grado antes de los cinco años, tiene que estar pactado expresamente en el contrato. Si no se pactó, no puedes invocarlo después." }
-    ],
-    steps: [
-      { t: "Comprueba el régimen que corresponde", d: "Si el inquilino va a vivir ahí de forma permanente, es vivienda habitual. No intentes encajarlo en temporada para acortar plazos: los tribunales miran el uso real." },
-      { t: "Reúne la documentación previa", d: "Nota simple o escritura, referencia catastral, certificado energético en vigor y, si la vivienda está en zona declarada tensionada, la renta del contrato anterior." },
-      { t: "Fija renta y actualización", d: "Decide el importe y deja escrito con qué índice se actualizará. Sin cláusula de actualización, la renta no sube." },
-      { t: "Redacta y revisa las cláusulas", d: "Quita lo que no aplique a tu caso y añade lo que sí: mascotas, inventario, seguro, notificaciones por email. Una cláusula ambigua se interpreta en tu contra." },
-      { t: "Firma con inventario y lecturas", d: "Firma dos ejemplares, anexa el inventario con fotos fechadas y anota las lecturas de los contadores el día de la entrega." },
-      { t: "Deposita la fianza", d: "Cada comunidad autónoma tiene su organismo y su plazo. No depositarla puede acarrear sanción y te complica descontar desperfectos al final." }
-    ],
-    table: {
-      title: "Los plazos que no puedes perder de vista", caption: "Plazos de la LAU que conviene tener anotados desde el primer día.",
-      head: ["Situación", "Plazo", "Base legal"],
-      rows: [
-        ["Duración mínima si el arrendador es persona física", "5 años", "art. 9.1 LAU"],
-        ["Duración mínima si el arrendador es persona jurídica", "7 años", "art. 9.1 LAU"],
-        ["Preaviso del inquilino para no renovar", "30 días", "art. 9.1 LAU"],
-        ["Prórroga tácita tras el plazo mínimo", "hasta 3 años", "art. 10.1 LAU"],
-        ["Preaviso del arrendador para evitar la prórroga tácita", "4 meses", "art. 10.1 LAU"],
-        ["Desistimiento del inquilino", "tras 6 meses, avisando 30 días", "art. 11 LAU"]
-      ]
-    },
-    mistakes: [
-      { t: "Usar un contrato de temporada para una necesidad permanente", d: "Si el juez aprecia que el destino real era vivienda habitual, aplica los plazos del Título II y el contrato que firmaste no te sirve de nada." },
-      { t: "Acortar por contrato las prórrogas legales", d: "Una cláusula que fije dos años improrrogables es nula frente al inquilino. Solo consigue darte una falsa seguridad." },
-      { t: "Mezclar fianza y garantía adicional", d: "Son figuras distintas con reglas distintas. Llamar fianza a tres mensualidades es un error frecuente que complica la devolución." },
-      { t: "No pactar la actualización de la renta", d: "Sin cláusula, la renta se queda congelada toda la vida del contrato aunque el IRAV suba." },
-      { t: "Entregar sin inventario ni fotos", d: "Al final del contrato no podrás justificar qué desperfecto es nuevo y cuál era desgaste ordinario." }
-    ],
-    faqs: [
-      { q: "¿Cuánto dura como mínimo un contrato de vivienda habitual?", a: "Aunque pactes un plazo menor, se prorroga por anualidades hasta cinco años si el arrendador es persona física y siete si es persona jurídica, según el artículo 9.1 de la LAU." },
-      { q: "¿La fianza es obligatoria y de cuánto?", a: "Sí. En vivienda habitual la LAU exige una mensualidad de renta en metálico (art. 36) y debe depositarse en el organismo que designe tu comunidad autónoma." },
-      { q: "¿Puedo subir la renta cada año?", a: "Solo si la actualización está pactada en el contrato. Para contratos firmados desde el 26 de mayo de 2023 la referencia aplicable es el IRAV publicado por el INE." },
-      { q: "¿Puedo recuperar la vivienda antes de los cinco años?", a: "Únicamente si pactaste expresamente la necesidad de ocuparla para ti o un familiar de primer grado, conforme al artículo 9.3 de la LAU, y respetando el preaviso previsto." },
-      { q: "¿Qué pasa si el inquilino se quiere ir antes de tiempo?", a: "Puede desistir pasados seis meses avisando con treinta días de antelación. La indemnización de una mensualidad por año que reste solo es exigible si figura en el contrato." }
-    ],
-    guides: [
-      ["blog-duracion-contrato-alquiler-2026.html", "Duración y prórrogas del contrato explicadas"],
-      ["blog-como-hacer-contrato-alquiler-vivienda.html", "Cómo hacer un contrato de alquiler paso a paso"],
-      ["blog-irav.html", "Cuánto puedes subir el alquiler con el IRAV"],
-      ["blog-devolucion-fianza-alquiler.html", "Devolución de la fianza: plazos y descuentos"]
-    ],
-    related: ["contrato-alquiler-vivienda-con-mascotas", "contrato-alquiler-temporada-por-trabajo"]
-  },
 
   {
     slug: "contrato-alquiler-vivienda-con-mascotas", category: "Vivienda habitual",
@@ -145,89 +72,20 @@ const pages = [
       { q: "¿Se puede pedir más fianza por tener animales?", a: "La fianza legal sigue siendo una mensualidad. Cualquier importe adicional es una garantía adicional distinta, sujeta a sus propios límites, y conviene llamarla por su nombre en el contrato." },
       { q: "¿Qué pasa si el inquilino trae una mascota sin permiso?", a: "Es un incumplimiento contractual si el contrato lo prohibía. Antes de resolver, lo razonable es requerirlo por escrito y dejar constancia; la resolución exige valorar la gravedad del incumplimiento." },
       { q: "¿Quién paga los daños que causa el animal?", a: "El inquilino responde de los daños que pueda acreditarse que causó el animal, más allá del desgaste ordinario. Sin inventario ni fotos de la entrega es muy difícil demostrarlo." },
-      { q: "¿Debo avisar a la comunidad de propietarios?", a: "No hay obligación general de avisar, pero sí conviene comprobar los estatutos: pueden contener limitaciones sobre animales en zonas comunes que el inquilino debe conocer." }
+      { q: "¿Debo avisar a la comunidad de propietarios?", a: "No hay obligación general de avisar, pero sí conviene comprobar los estatutos: pueden contener limitaciones sobre animales en zonas comunes que el inquilino debe conocer." },
+      { q: "¿La Ley de Bienestar Animal obliga al casero a aceptar mascotas?", a: "La Ley 7/2023 regula protección y tenencia responsable, pero no establece en su texto un derecho general del inquilino a introducir animales en toda vivienda arrendada ni modifica para ello la LAU." },
+      { q: "¿Tener una mascota prohibida permite echar al inquilino de inmediato?", a: "No permite recuperar la vivienda por cuenta propia. Un incumplimiento puede fundamentar un requerimiento y, según su entidad y prueba, una acción de resolución, pero la entrega debe acordarse o reclamarse por el cauce legal." }
     ],
     guides: [
-      ["blog-prohibir-mascotas-alquiler.html", "¿Se pueden prohibir mascotas en un alquiler?"],
       ["blog-inventario-contrato-alquiler.html", "El inventario del contrato, con modelo"],
       ["blog-devolucion-fianza-alquiler.html", "Qué se puede descontar de la fianza"],
-      ["blog-reparaciones-alquiler-quien-paga.html", "Reparaciones: casero o inquilino"]
+      ["blog-reparaciones-alquiler-quien-paga.html", "Reparaciones: casero o inquilino"],
+      ["blog-como-hacer-contrato-alquiler-vivienda.html", "Cómo hacer un contrato de alquiler paso a paso"]
     ],
-    related: ["modelo-contrato-alquiler-vivienda-habitual", "contrato-alquiler-habitacion-piso-compartido"]
+    related: ["contrato-alquiler-habitacion-piso-compartido", "contrato-alquiler-temporada-por-trabajo"]
   },
 
   /* ──────────────────────────────── HABITACIÓN ──────────────────────────────── */
-  {
-    slug: "contrato-alquiler-habitacion-estudiantes", category: "Alquiler de habitación",
-    title: "Contrato de alquiler de habitación para estudiantes 2026",
-    meta: "Modelo de contrato de habitación para estudiantes: curso académico, zonas comunes, reparto de gastos, inventario, convivencia y devolución de la fianza.",
-    intro: "Alquilar una habitación a un estudiante no se rige por la LAU sino por el Código Civil, y eso cambia todo: la duración, la fianza y las reglas de convivencia las fijas tú en el contrato. Si no las escribes, no existen.",
-    key: "contrato-habitacion", product: "Contrato de habitación", price: "9,99 €",
-    law: "Código Civil, arts. 1255 y 1542 y siguientes. La LAU no se aplica al alquiler de habitación.", lawUrl: CC,
-    context: [
-      "El arrendamiento de una habitación con uso compartido de zonas comunes no es un arrendamiento de vivienda. La jurisprudencia viene entendiendo que, al no cederse el uso de la vivienda completa, queda fuera del ámbito de la Ley de Arrendamientos Urbanos y se rige por la libertad de pactos del artículo 1255 del Código Civil y, en lo no pactado, por los artículos 1542 y siguientes.",
-      "La consecuencia práctica es doble. Por un lado tienes mucha más libertad: puedes fijar la duración que quieras, la fianza que acuerdes y las normas de convivencia que consideres. Por otro, pierdes la red de seguridad de la ley: lo que no esté escrito en el contrato no se presume, y ante un conflicto solo cuenta el papel.",
-      "En el alquiler a estudiantes esto se nota sobre todo en la duración. Un contrato por curso académico, de septiembre a junio, es perfectamente válido, pero hay que decidir y escribir qué ocurre con los meses de verano, si el estudiante puede dejar sus cosas y si la habitación queda reservada para el curso siguiente."
-    ],
-    checklist: [
-      "Identificación de la habitación concreta y de las zonas de uso compartido",
-      "Fechas exactas de inicio y fin, ajustadas al curso académico",
-      "Renta mensual, día de pago y forma de cobro",
-      "Fórmula de reparto de suministros e internet",
-      "Fianza acordada y condiciones de devolución",
-      "Inventario del mobiliario de la habitación y de las zonas comunes",
-      "Normas de convivencia firmadas como anexo"
-    ],
-    clauses: [
-      { t: "Objeto: habitación y zonas comunes", d: "Identifica la habitación por número o descripción y enumera las zonas compartidas. Es lo que deja claro que no se arrienda la vivienda completa." },
-      { t: "Duración por curso académico", d: "Fechas concretas de inicio y fin, sin prórroga tácita. Si quieres renovar para el curso siguiente, que sea por acuerdo escrito." },
-      { t: "Renta y gastos", d: "Deja escrito si la renta incluye suministros o si se reparten, y con qué criterio: partes iguales, por consumo o cuota fija mensual." },
-      { t: "Fianza y devolución", d: "Aquí no rige el art. 36 de la LAU. Fija el importe, el plazo de devolución y qué se puede descontar, con referencia al inventario." },
-      { t: "Convivencia", d: "Horarios de descanso, limpieza por turnos, visitas y pernoctas. Va como anexo firmado para que sea exigible." },
-      { t: "Prohibición de subarriendo y cesión", d: "Sin tu consentimiento escrito, el estudiante no puede ceder la habitación a un compañero durante un cuatrimestre fuera." },
-      { t: "Desistimiento y preaviso", d: "Si permites salir antes de terminar el curso, fija los días de preaviso y las consecuencias. Sin cláusula, la situación queda abierta." }
-    ],
-    steps: [
-      { t: "Decide el régimen antes de redactar", d: "Si alquilas la vivienda completa a un grupo de estudiantes, es otro contrato distinto. Este modelo es para habitaciones individuales con zonas comunes." },
-      { t: "Fija el calendario del curso", d: "Inicio, fin y qué ocurre en verano. Es la fuente número uno de malentendidos con estudiantes." },
-      { t: "Define el reparto de gastos", d: "Cuota fija mensual o reparto por consumo. La cuota fija evita discusiones, pero calcúlala con margen." },
-      { t: "Prepara inventario y normas", d: "Fotografía la habitación y las zonas comunes. Redacta las normas de convivencia y hazlas firmar como anexo." },
-      { t: "Comprueba las obligaciones autonómicas", d: "Algunas comunidades y ayuntamientos tienen requisitos sobre alquiler por habitaciones. Revísalos antes de anunciar." },
-      { t: "Entrega llaves con recibo", d: "Anota cuántos juegos entregas y prohíbe las copias sin autorización." }
-    ],
-    table: {
-      title: "Habitación o vivienda completa: qué cambia", caption: "Diferencias que más importan entre alquilar una habitación y alquilar la vivienda completa.",
-      head: ["Aspecto", "Habitación (Código Civil)", "Vivienda habitual (LAU)"],
-      rows: [
-        ["Norma aplicable", "Arts. 1255 y 1542 y ss. CC", "Título II de la LAU"],
-        ["Duración mínima", "La que pactes", "5 o 7 años por prórrogas"],
-        ["Fianza", "La que acuerdes", "1 mensualidad obligatoria (art. 36)"],
-        ["Actualización de la renta", "Libertad de pactos", "IRAV si el contrato es posterior al 26/05/2023"],
-        ["Prórroga tácita", "Solo si se pacta", "Hasta 3 años (art. 10.1)"]
-      ]
-    },
-    mistakes: [
-      { t: "Usar una plantilla de la LAU", d: "Citar artículos de la LAU en un contrato de habitación confunde el régimen y puede volverse en tu contra si alguien alega que cediste la vivienda completa." },
-      { t: "No concretar las zonas comunes", d: "Si no dices qué se comparte, el estudiante puede entender que tiene derecho a usar toda la vivienda, trastero incluido." },
-      { t: "Dejar el verano sin regular", d: "Es el conflicto clásico: el estudiante deja sus cosas y entiende que la habitación sigue siendo suya sin pagar." },
-      { t: "Fianza sin criterio de devolución", d: "Sin inventario ni plazo escrito, la devolución se convierte en una negociación incómoda cada junio." },
-      { t: "Olvidar la fiscalidad", d: "El alquiler por habitaciones tributa como rendimiento del capital inmobiliario y, por lo general, no da derecho a la reducción del artículo 23 de la Ley del IRPF." }
-    ],
-    faqs: [
-      { q: "¿El alquiler de una habitación se rige por la LAU?", a: "No. Al no cederse la vivienda completa, la jurisprudencia lo sitúa fuera de la LAU: se rige por lo pactado y, supletoriamente, por los artículos 1542 y siguientes del Código Civil." },
-      { q: "¿Cuánta fianza puedo pedir por una habitación?", a: "La que acuerden las partes, porque no se aplica el artículo 36 de la LAU. Lo importante es dejar escrito el importe, el plazo de devolución y qué se puede descontar." },
-      { q: "¿Puedo firmar solo por el curso académico?", a: "Sí. Es uno de los motivos por los que este régimen resulta útil: puedes fijar fechas concretas de inicio y fin sin prórroga tácita, siempre que lo escribas." },
-      { q: "¿Puede el estudiante empadronarse en la habitación?", a: "El empadronamiento depende del ayuntamiento y de la residencia efectiva, no de tu autorización. Conviene dejar la posición de cada parte reflejada en el contrato para evitar sorpresas." },
-      { q: "¿Necesito un contrato por cada habitación?", a: "Es lo más ordenado, porque separa la responsabilidad de cada ocupante. Un contrato conjunto también es posible, pero entonces conviene aclarar si la responsabilidad por la renta es solidaria." }
-    ],
-    guides: [
-      ["blog-habitacion.html", "¿Es legal alquilar por habitaciones?"],
-      ["blog-fianza-alquiler-habitacion.html", "La fianza en el alquiler de habitación"],
-      ["blog-normas-convivencia-piso-compartido.html", "Normas de convivencia, con modelo"],
-      ["blog-alquiler-habitaciones-declaracion-renta.html", "Cómo tributa el alquiler por habitaciones"]
-    ],
-    related: ["contrato-alquiler-habitacion-piso-compartido", "contrato-alquiler-temporada-estudiantes"]
-  },
 
   {
     slug: "contrato-alquiler-habitacion-piso-compartido", category: "Alquiler de habitación",
@@ -291,21 +149,23 @@ const pages = [
       { q: "¿Quién paga un daño en una zona común?", a: "Responde quien lo causó. Cuando no puede determinarse, se aplica el criterio de reparto que hayáis pactado; sin pacto, la discusión queda abierta." },
       { q: "¿Puedo limitar las visitas y las pernoctas?", a: "Sí, siempre que el límite sea razonable y esté escrito. Prohibir cualquier visita sería desproporcionado; fijar un máximo de noches al mes es habitual y admisible." },
       { q: "¿Qué hago si un inquilino se va a mitad de curso?", a: "Aplica el preaviso pactado y el procedimiento de sustitución. Si permites que entre otra persona, firma un contrato nuevo con ella en lugar de dejarla entrar de hecho." },
-      { q: "¿Puede un inquilino realquilar su habitación mientras está fuera?", a: "Solo si el contrato lo permite. Lo habitual y recomendable es prohibir expresamente el subarriendo y la cesión sin consentimiento escrito del propietario." }
+      { q: "¿Puede un inquilino realquilar su habitación mientras está fuera?", a: "Solo si el contrato lo permite. Lo habitual y recomendable es prohibir expresamente el subarriendo y la cesión sin consentimiento escrito del propietario." },
+      { q: "¿Puedo firmar solo por el curso académico?", a: "Sí. Es uno de los motivos por los que este régimen resulta útil: puedes fijar fechas concretas de inicio y fin sin prórroga tácita, siempre que lo escribas." },
+      { q: "¿Puede el estudiante empadronarse en la habitación?", a: "El empadronamiento depende del ayuntamiento y de la residencia efectiva, no de tu autorización. Conviene dejar la posición de cada parte reflejada en el contrato para evitar sorpresas." }
     ],
     guides: [
       ["blog-normas-convivencia-piso-compartido.html", "Normas de convivencia en piso compartido"],
       ["blog-subarrendar-habitacion.html", "Subarrendar una habitación: permiso y límites"],
-      ["blog-fianza-alquiler-habitacion.html", "Fianza en el alquiler de habitación"],
+      ["blog-habitacion.html", "Alquilar por habitaciones: ley y fianza"],
       ["blog-empadronarse-habitacion-alquilada.html", "Empadronarse en una habitación alquilada"]
     ],
-    related: ["contrato-alquiler-habitacion-estudiantes", "modelo-contrato-alquiler-vivienda-habitual"]
+    related: ["contrato-alquiler-vivienda-con-mascotas", "contrato-alquiler-temporada-por-trabajo"]
   },
 
   /* ──────────────────────────────── TEMPORADA ──────────────────────────────── */
   {
     slug: "contrato-alquiler-temporada-por-trabajo", category: "Alquiler de temporada",
-    title: "Contrato de alquiler de temporada por trabajo 2026",
+    title: "Contrato de alquiler de temporada por trabajo o estudios 2026",
     meta: "Contrato de temporada por desplazamiento laboral: causa temporal acreditable, domicilio habitual del inquilino, duración determinada, fianza de dos mensualidades.",
     intro: "El alquiler de temporada por motivos de trabajo es válido y útil, pero se sostiene sobre una sola pieza: la causa de temporalidad. Si esa causa no está bien acreditada en el contrato, lo que tienes es un contrato de vivienda habitual con otro nombre.",
     key: "contrato-temporada", product: "Contrato de temporada", price: "9,99 €",
@@ -365,87 +225,20 @@ const pages = [
       { q: "¿Cuánta fianza corresponde en un alquiler de temporada?", a: "Dos mensualidades de renta, conforme al artículo 36 de la LAU para los arrendamientos de uso distinto del de vivienda, sin perjuicio de las garantías adicionales que se pacten." },
       { q: "¿Puede prorrogarse un contrato de temporada?", a: "No de forma tácita. Si ambas partes quieren continuar, lo correcto es firmar un acuerdo escrito nuevo que vuelva a justificar la causa temporal." },
       { q: "¿Necesito registrar el inmueble?", a: "El procedimiento estatal del RD 1312/2024 fue anulado por el Tribunal Supremo en 2026, pero siguen vigentes los registros y licencias de las comunidades autónomas y los ayuntamientos. Comprueba los de tu zona." },
-      { q: "¿Qué pasa si el inquilino se queda al terminar el contrato?", a: "Si permanece con tu consentimiento y no reclamas el inmueble, puede nacer un nuevo arrendamiento por tácita reconducción del artículo 1566 del Código Civil. Conviene requerir la devolución por escrito." }
-    ],
-    guides: [
-      ["blog-temporada.html", "Alquiler de temporada: cómo hacerlo bien"],
-      ["blog-alquiler-temporada-o-turistico.html", "Temporada o turístico: diferencias clave"],
-      ["blog-numero-registro-alquiler-nrua.html", "El registro de alquiler tras la sentencia del Supremo"],
-      ["blog-modelo-informativo-anual-arrendamientos.html", "El modelo informativo anual de febrero"]
-    ],
-    related: ["contrato-alquiler-temporada-estudiantes", "modelo-contrato-alquiler-vivienda-habitual"]
-  },
-
-  {
-    slug: "contrato-alquiler-temporada-estudiantes", category: "Alquiler de temporada",
-    title: "Contrato de alquiler de temporada para estudiantes 2026",
-    meta: "Contrato de temporada para estudiantes: vivienda completa durante el curso, causa académica acreditada, domicilio habitual, fianza de dos mensualidades e inventario.",
-    intro: "Alquilar la vivienda completa a estudiantes durante el curso es el caso más claro de arrendamiento de temporada. También es donde más se copia la plantilla equivocada y se acaba con un contrato de vivienda habitual sin saberlo.",
-    key: "contrato-temporada", product: "Contrato de temporada", price: "9,99 €",
-    law: "Ley 29/1994 LAU, arts. 3 y 36; Código Civil con carácter supletorio.", lawUrl: LAU,
-    context: [
-      "Cuando cedes la vivienda completa a uno o varios estudiantes durante el curso académico, la necesidad que satisfaces no es la de vivienda permanente: es la de alojamiento durante un periodo formativo concreto. Eso encaja en el artículo 3 de la LAU como uso distinto del de vivienda, con todo lo que implica en plazos y fianza.",
-      "La diferencia con el alquiler por habitaciones es importante y conviene tenerla clara. Si alquilas habitaciones sueltas con zonas comunes, el contrato se rige por el Código Civil. Si cedes el piso entero, aunque sea a un grupo de estudiantes, estás en el ámbito de la LAU y la pregunta pasa a ser si el uso es de vivienda habitual o de temporada.",
-      "La causa académica se acredita con matrícula, carta de admisión, programa de intercambio o convenio de prácticas. Y la duración debe seguir al curso: de septiembre a junio, de septiembre a julio, o el cuatrimestre que corresponda. Un contrato de doce meses renovado cada septiembre empieza a parecerse mucho a una vivienda habitual."
-    ],
-    checklist: [
-      "Matrícula, carta de admisión o convenio de prácticas del estudiante",
-      "Domicilio familiar o habitual del estudiante, distinto del inmueble",
-      "Fechas ajustadas al curso o cuatrimestre",
-      "Renta y forma de pago, con el tratamiento de los meses incompletos",
-      "Fianza de dos mensualidades y, si procede, garantía adicional o aval",
-      "Inventario detallado del mobiliario y electrodomésticos",
-      "Si firman varios estudiantes, si la responsabilidad es solidaria"
-    ],
-    clauses: [
-      { t: "Causa académica acreditada", d: "Identifica los estudios, el centro y el periodo. Anexa el documento que lo acredite: es lo que sostiene la temporalidad." },
-      { t: "Domicilio habitual del estudiante", d: "Debe constar que mantiene su residencia habitual en otra dirección, normalmente la familiar." },
-      { t: "Duración ligada al curso", d: "Fechas concretas, sin prórroga tácita. Si el estudiante continúa el curso siguiente, se firma un contrato nuevo." },
-      { t: "Renta y meses incompletos", d: "Deja escrito cómo se prorratea septiembre y junio si la entrada o la salida no coinciden con el mes natural." },
-      { t: "Fianza de dos mensualidades", d: "Es la que corresponde al uso distinto del de vivienda según el artículo 36 de la LAU." },
-      { t: "Responsabilidad solidaria y aval", d: "Si firman varios estudiantes, pactar la solidaridad te permite reclamar el total a cualquiera. El aval de los padres es habitual en este perfil." },
-      { t: "Uso, obras y subarriendo", d: "Destino exclusivo al alojamiento pactado, sin obras y sin subarrendar, ni siquiera durante las vacaciones." },
-      { t: "Inventario y devolución", d: "Estado de entrega documentado y criterio claro de lo que se descuenta al terminar el curso." }
-    ],
-    steps: [
-      { t: "Confirma que cedes la vivienda completa", d: "Si alquilas habitaciones sueltas, necesitas un contrato de habitación, no este." },
-      { t: "Pide la acreditación académica", d: "Matrícula o carta de admisión, y anéxala al contrato. Sin ella la causa temporal queda sin respaldo." },
-      { t: "Ajusta las fechas al calendario académico", d: "De septiembre a junio o de septiembre a julio. Evita el contrato de doce meses si lo que hay es un curso." },
-      { t: "Decide las garantías", d: "Fianza de dos mensualidades y, si lo ves necesario, aval de los padres o garantía adicional dentro de los límites legales." },
-      { t: "Levanta inventario con fotos", d: "Electrodomésticos, mobiliario y estado de paredes. Es el documento que evita discusiones en junio." },
-      { t: "Prevé el verano y la renovación", d: "Escribe qué pasa con las pertenencias y si la vivienda queda reservada para el curso siguiente, y a cambio de qué." }
-    ],
-    table: {
-      title: "Qué régimen se aplica según lo que alquiles", caption: "Tres formas de alquilar a estudiantes y el régimen que corresponde a cada una.",
-      head: ["Qué alquilas", "Régimen", "Fianza"],
-      rows: [
-        ["Vivienda completa por el curso", "Temporada, art. 3 LAU", "2 mensualidades"],
-        ["Habitación con zonas comunes", "Código Civil, arts. 1542 y ss.", "La pactada"],
-        ["Vivienda completa como residencia permanente", "Vivienda habitual, Título II LAU", "1 mensualidad"]
-      ]
-    },
-    mistakes: [
-      { t: "Copiar una plantilla de vivienda habitual", d: "Acabas con prórrogas obligatorias que no querías y con una fianza inferior a la que te reconoce la ley." },
-      { t: "Contrato de doce meses renovado cada año", d: "Repetido curso tras curso, delata que la temporalidad era una etiqueta." },
-      { t: "No pactar la solidaridad entre varios firmantes", d: "Cuando uno deje de pagar, no podrás reclamar el total al resto." },
-      { t: "Inventario superficial", d: "Con estudiantes el desgaste es mayor y la discusión de junio es previsible. Sin fotos, la pierdes." },
-      { t: "Dejar el verano sin regular", d: "Las pertenencias almacenadas sin contrato son una fuente segura de conflicto." }
-    ],
-    faqs: [
+      { q: "¿Qué pasa si el inquilino se queda al terminar el contrato?", a: "Si permanece con tu consentimiento y no reclamas el inmueble, puede nacer un nuevo arrendamiento por tácita reconducción del artículo 1566 del Código Civil. Conviene requerir la devolución por escrito." },
       { q: "¿Alquilar a estudiantes es siempre contrato de temporada?", a: "No. Lo es cuando cedes la vivienda completa por el periodo académico y el estudiante mantiene su domicilio habitual en otro lugar. Si alquilas habitaciones sueltas, el régimen aplicable es el del Código Civil." },
       { q: "¿Qué documento acredita la causa académica?", a: "La matrícula, la carta de admisión del centro, el convenio de prácticas o la documentación del programa de intercambio. Conviene anexarla al contrato." },
-      { q: "¿Cuánta fianza puedo pedir?", a: "Dos mensualidades, conforme al artículo 36 de la LAU para uso distinto del de vivienda, además de las garantías adicionales que se pacten, como un aval." },
       { q: "¿Puedo pedir aval a los padres?", a: "Sí. Es una garantía adicional habitual en este perfil de inquilino. Debe constar por escrito, identificando al avalista y el alcance de lo que garantiza." },
       { q: "¿Qué hago si el estudiante quiere quedarse el verano?", a: "Firma un acuerdo escrito para ese periodo o un contrato nuevo. Permitir que se quede sin documentar puede derivar en tácita reconducción." }
     ],
     guides: [
-      ["blog-temporada.html", "Alquiler de temporada en 2026"],
-      ["blog-alquiler-temporada-o-turistico.html", "Temporada frente a turístico"],
-      ["blog-garantia-adicional-alquiler.html", "Garantía adicional y aval: límites"],
-      ["blog-inventario-contrato-alquiler.html", "Cómo levantar un inventario que sirva"]
+      ["blog-alquiler-temporada-o-turistico.html", "Alquiler de temporada o turístico: diferencias"],
+      ["blog-numero-registro-alquiler-nrua.html", "El registro de alquiler tras la sentencia del Supremo"],
+      ["blog-modelo-informativo-anual-arrendamientos.html", "El modelo informativo anual de febrero"]
     ],
-    related: ["contrato-alquiler-temporada-por-trabajo", "contrato-alquiler-habitacion-estudiantes"]
+    related: ["contrato-alquiler-vivienda-con-mascotas", "contrato-alquiler-habitacion-piso-compartido"]
   },
+
 
   /* ──────────────────────────────── IMPAGO ──────────────────────────────── */
   {
@@ -509,87 +302,22 @@ const pages = [
       { q: "¿Qué plazo tiene el inquilino para aceptar la oferta?", a: "Un mes desde la recepción, que es el plazo mínimo legal. Si no responde dentro de ese plazo, se entiende que la rechaza." },
       { q: "¿Cómo debo enviar la oferta vinculante confidencial?", a: "Por un medio que deje constancia de la identidad del remitente, del contenido íntegro, de la recepción y de la fecha. El burofax con certificación de texto y acuse de recibo es la vía habitual." },
       { q: "¿Tengo que aportar el escrito con la demanda?", a: "No. Por su carácter confidencial, el contenido íntegro no se aporta: basta acreditar el envío y la recepción mediante el justificante." },
-      { q: "¿Necesito abogado para este escrito?", a: "Si la deuda no supera los 2.000 euros, no: puedes redactarla y enviarla tú. Por encima de esa cifra, la Ley Orgánica 1/2025 (art. 6.2) exige asistencia de abogado tanto para formular la oferta como para aceptarla." }
-    ],
-    guides: [
-      ["blog-oferta-vinculante-confidencial.html", "Qué es la oferta vinculante confidencial"],
-      ["blog-burofax-impago-alquiler.html", "Cómo enviar el burofax y qué poner"],
-      ["blog-desahucio-impago-2026.html", "Desahucio por impago paso a paso"],
-      ["blog-cuanto-tarda-un-desahucio.html", "Cuánto tarda un desahucio en 2026"]
-    ],
-    related: ["masc-impago-alquiler-antes-desahucio", "modelo-contrato-alquiler-vivienda-habitual"]
-  },
-
-  {
-    slug: "masc-impago-alquiler-antes-desahucio", category: "Impago",
-    title: "MASC por impago de alquiler antes del desahucio",
-    meta: "Qué es el MASC obligatorio antes de demandar por impago de alquiler, qué medios valen, cómo se acredita el intento y qué documentación preparar para el abogado.",
-    intro: "El MASC es el trámite que se interpone entre tu inquilino moroso y el juzgado. No es un formalismo vacío: si no puedes acreditar que lo intentaste, la demanda de desahucio puede no admitirse.",
-    key: "ovc-impago", product: "Kit Impago + MASC", price: "49 €",
-    law: "Ley Orgánica 1/2025, de 2 de enero, de medidas en materia de eficiencia del Servicio Público de Justicia.", lawUrl: MASC,
-    context: [
-      "MASC son las siglas de medio adecuado de solución de controversias. La Ley Orgánica 1/2025 los convirtió en requisito de procedibilidad para el orden civil: antes de presentar la demanda hay que haber intentado, de buena fe, resolver el asunto fuera del juzgado, y hay que poder acreditarlo.",
-      "La ley no impone un medio concreto. Valen la mediación, la conciliación, la opinión de un tercero experto, la negociación entre abogados y la oferta vinculante confidencial. Para un impago de alquiler, la oferta vinculante confidencial suele ser la opción más práctica porque no depende de que la otra parte acepte sentarse.",
-      "Lo que la ley sí exige es que el intento sea real y demostrable. Eso significa una propuesta concreta, un plazo de aceptación de al menos un mes y un envío que deje constancia de contenido, recepción y fecha. Un mensaje de WhatsApp diciendo que pague no cumple ninguno de los tres requisitos."
-    ],
-    checklist: [
-      "Contrato de arrendamiento firmado y sus anexos",
-      "Extractos bancarios de los meses reclamados",
-      "Cuadro de la deuda: periodo, importe y fecha de vencimiento de cada mensualidad",
-      "Comunicaciones previas con el inquilino, aunque fueran informales",
-      "Domicilio y datos de contacto actualizados del arrendatario",
-      "Justificante del envío y de la recepción del intento de MASC",
-      "Decisión sobre qué pides: cobrar, recuperar el inmueble o ambas cosas"
-    ],
-    clauses: [
-      { t: "Propuesta concreta y cuantificada", d: "Un MASC sin cifras ni fechas no es una propuesta. Debe poder aceptarse tal cual está escrito." },
-      { t: "Plazo de aceptación de un mes", d: "Es el mínimo legal. Cerrar el plazo antes debilita el intento." },
-      { t: "Constancia del envío y la recepción", d: "Identidad, contenido íntegro, recepción y fecha. Sin eso no hay nada que acreditar ante el juzgado." },
-      { t: "Buena fe en la negociación", d: "La ley valora que el intento sea real. Una propuesta imposible de aceptar puede interpretarse como un trámite simulado." },
-      { t: "Confidencialidad del contenido", d: "En la oferta vinculante confidencial el escrito no se aporta con la demanda; solo el justificante." },
-      { t: "Advertencia de costas", d: "Informar de que la demanda incrementará la deuda con costas y honorarios suele mover a la otra parte." }
-    ],
-    steps: [
-      { t: "Ordena la deuda antes de nada", d: "Un cuadro mes a mes con importes y vencimientos. Es lo primero que te pedirá cualquier abogado." },
-      { t: "Elige el medio", d: "Para un impago corriente, la oferta vinculante confidencial. Si hay relación que salvar o una deuda muy alta, plantéate la mediación." },
-      { t: "Redacta la propuesta", d: "Concreta, cuantificada y con dos salidas: pagar o entregar el inmueble." },
-      { t: "Envía con acuse de recibo", d: "Burofax con certificación de texto. Guarda el justificante en papel y en digital." },
-      { t: "Cuenta el mes completo", d: "Desde la recepción, no desde el envío. Anótalo en el calendario." },
-      { t: "Reúne la carpeta para el abogado", d: "Contrato, cuadro de deuda, extractos, justificante del MASC y comunicaciones. Le ahorras horas y a ti dinero." }
-    ],
-    table: {
-      title: "Qué medios valen como MASC", caption: "Medios adecuados de solución de controversias aplicables a un impago de alquiler.",
-      head: ["Medio", "Cuándo encaja", "Requiere que la otra parte colabore"],
-      rows: [
-        ["Oferta vinculante confidencial", "Impago corriente, quieres ir rápido", "No"],
-        ["Mediación", "Deuda alta o relación que quieres conservar", "Sí"],
-        ["Conciliación", "Cuando se busca un acuerdo con valor reforzado", "Sí"],
-        ["Negociación entre abogados", "Si ambas partes ya tienen letrado", "Sí"],
-        ["Opinión de tercero experto", "Discrepancia técnica sobre importes o daños", "Sí"]
-      ]
-    },
-    mistakes: [
-      { t: "Confundir requerimiento con MASC", d: "Reclamar el pago por burofax no equivale a proponer un acuerdo con plazo de aceptación." },
-      { t: "Usar WhatsApp o email corriente", d: "No acreditan contenido íntegro ni recepción con la solidez que exige el trámite." },
-      { t: "Presentar la demanda antes de tiempo", d: "Sin el plazo vencido y el justificante, arriesgas la admisión y pierdes meses." },
-      { t: "Proponer algo inaceptable", d: "Una propuesta desproporcionada puede leerse como un intento simulado de cumplir el trámite." },
-      { t: "No actualizar el domicilio del inquilino", d: "Si el burofax no llega a un domicilio válido, no hay recepción que acreditar." }
-    ],
-    faqs: [
+      { q: "¿Necesito abogado para este escrito?", a: "Si la deuda no supera los 2.000 euros, no: puedes redactarla y enviarla tú. Por encima de esa cifra, la Ley Orgánica 1/2025 (art. 6.2) exige asistencia de abogado tanto para formular la oferta como para aceptarla." },
       { q: "¿Qué es exactamente un MASC?", a: "Un medio adecuado de solución de controversias: cualquiera de las vías previstas por la Ley Orgánica 1/2025 para intentar resolver un conflicto antes de acudir al juzgado, como la mediación, la conciliación o la oferta vinculante confidencial." },
       { q: "¿Qué pasa si demando sin haber intentado el MASC?", a: "La demanda puede no admitirse a trámite por faltar un requisito de procedibilidad, lo que supone perder tiempo y tener que empezar el intento desde cero." },
       { q: "¿Sirve un burofax reclamando el pago?", a: "Un requerimiento de pago sin propuesta concreta ni plazo de aceptación no equivale a un intento de MASC. Conviene formularlo como oferta vinculante confidencial." },
       { q: "¿Cuánto tiempo añade el MASC al procedimiento?", a: "En la práctica alrededor de un mes desde la recepción, que es el plazo mínimo de aceptación. A cambio, en bastantes casos el inquilino responde y se evita el pleito." },
-      { q: "¿Necesito abogado para el MASC?", a: "Depende del medio. Si usas una oferta vinculante confidencial y la deuda supera los 2.000 euros, la ley exige asistencia de abogado para formularla y para aceptarla (art. 6.2 de la Ley Orgánica 1/2025); una negociación directa entre las partes no lo exige, y para la demanda posterior necesitarás abogado y procurador." }
+      { q: "¿La OVC es lo mismo que la mediación?", a: "No. La mediación necesita un mediador neutral que dirija el proceso. La OVC es una oferta directa de una parte a la otra, sin intervención de terceros, lo que la hace más rápida y barata. Ambas son MASC válidos para cumplir el requisito de procedibilidad." },
+      { q: "¿Qué pasa si la otra parte acepta la oferta?", a: "Si la acepta de forma expresa, el acuerdo es vinculante e irrevocable y ya no se puede acudir al juzgado por ese asunto. Si el acuerdo supera los 2.000 €, la aceptación debe contar con asistencia de abogado." }
     ],
     guides: [
-      ["blog-impago.html", "Tu inquilino no paga: qué hacer paso a paso"],
-      ["blog-oferta-vinculante-confidencial.html", "La oferta vinculante confidencial explicada"],
-      ["blog-reclamar-rentas-impagadas.html", "Reclamar las rentas tras el desahucio"],
-      ["blog-fichero-inquilinos-morosos.html", "Ficheros de inquilinos morosos"]
+      ["blog-burofax-impago-alquiler.html", "Cómo enviar el burofax y qué poner"],
+      ["blog-impago.html", "Inquilino que no paga: MASC, desahucio y cobro"],
+      ["blog-seguro-impago-alquiler.html", "Seguro de impago: qué cubre"]
     ],
-    related: ["oferta-vinculante-confidencial-impago-alquiler", "modelo-contrato-alquiler-vivienda-habitual"]
+    related: ["contrato-alquiler-vivienda-con-mascotas", "contrato-alquiler-habitacion-piso-compartido"]
   }
+
 ];
 
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -620,7 +348,7 @@ function render(p) {
 
   const related = p.related.map(slug => pages.find(x => x.slug === slug)).filter(Boolean);
 
-  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(p.title)} | Asesorfy</title><meta name="description" content="${esc(p.meta)}"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="Asesorfy"><link rel="canonical" href="${url}"><meta property="og:type" content="website"><meta property="og:site_name" content="Asesorfy"><meta property="og:locale" content="es_ES"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.meta)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${DOMAIN}/assets/og-asesorfy.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/asesorfy-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/brand.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>${css}</style><script type="application/ld+json">${JSON.stringify(schema)}</script><script defer src="/_vercel/insights/script.js"></script><script defer src="../posthog-analytics.js"></script></head><body><header><div class="wrap nav"><a class="brand" href="../index.html"><img class="brand-mark" src="/assets/asesorfy-mark.svg" alt="" width="32" height="32"><span class="brand-name">Asesor<span class="brand-accent">fy</span></span></a><nav class="navlinks"><a href="../documentos.html">Documentos</a><a href="../calculadora-rentabilidad-alquiler.html">Calculadora</a><a href="../blog.html">Blog</a><a href="../herramientas">Herramientas</a></nav></div></header><main class="wrap">
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(p.title)} | Asesorfy</title><meta name="description" content="${esc(p.meta)}"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="Asesorfy"><link rel="canonical" href="${url}"><meta property="og:type" content="website"><meta property="og:site_name" content="Asesorfy"><meta property="og:locale" content="es_ES"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.meta)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${DOMAIN}/assets/og-asesorfy.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/asesorfy-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/brand.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>${css}</style><script type="application/ld+json">${JSON.stringify(schema)}</script><script defer src="/_vercel/insights/script.js"></script><script defer src="../posthog-analytics.js"></script></head><body><header><div class="wrap nav"><a class="brand" href="../index.html"><img class="brand-mark" src="/assets/asesorfy-mark.svg" alt="" width="32" height="32"><span class="brand-name">Asesor<span class="brand-accent">fy</span></span></a><nav class="navlinks"><a href="../documentos.html">Documentos</a><a href="../blog-calcular-rentabilidad-alquiler.html#calculadora">Calculadora</a><a href="../blog.html">Blog</a><a href="../herramientas">Herramientas</a></nav></div></header><main class="wrap">
 
 <section class="hero"><span class="eyebrow">${esc(p.category)} · Modelo actualizado</span><h1>${esc(p.title)}</h1><p class="lead">${esc(p.intro)}</p><div class="facts"><div class="fact"><b>Documento</b>${esc(p.product)}</div><div class="fact"><b>Precio</b>${esc(priceLabel)}</div><div class="fact"><b>Revisado</b>${TODAY_TXT}</div></div><a class="cta" href="../generador.html#${p.key}">${p.free ? "Crear el contrato gratis →" : "Personalizar el documento →"}</a><span class="price">Vista previa antes de ${p.free ? "descargar" : "pagar"}</span></section>
 

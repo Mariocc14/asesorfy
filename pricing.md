@@ -53,7 +53,7 @@ Documentos y herramientas legales para empresas, autónomos y particulares en Es
 
 ## Gratis, sin registro
 
-- Calculadora de rentabilidad del alquiler: https://asesorfy.app/calculadora-rentabilidad-alquiler.html
+- Calculadora de rentabilidad del alquiler: https://asesorfy.app/blog-calcular-rentabilidad-alquiler.html#calculadora
 - Más de 40 guías sobre impago, fianza, subida de renta, fiscalidad y convivencia: https://asesorfy.app/blog.html
 - Alertas por email cuando cambia la normativa del alquiler
 

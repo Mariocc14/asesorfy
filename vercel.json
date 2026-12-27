@@ -29,7 +29,7 @@
     },
     {
       "source": "/calculadora",
-      "destination": "/calculadora-rentabilidad-alquiler.html",
+      "destination": "/blog-calcular-rentabilidad-alquiler.html",
       "permanent": true
     },
     {
@@ -45,6 +45,71 @@
     {
       "source": "/herramientas/:slug.html",
       "destination": "/herramientas/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/blog-desahucio-impago-2026.html",
+      "destination": "/blog-impago.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog-cuanto-tarda-un-desahucio.html",
+      "destination": "/blog-impago.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog-reclamar-rentas-impagadas.html",
+      "destination": "/blog-impago.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog-oferta-vinculante-confidencial.html",
+      "destination": "/casos/oferta-vinculante-confidencial-impago-alquiler.html",
+      "permanent": true
+    },
+    {
+      "source": "/casos/masc-impago-alquiler-antes-desahucio.html",
+      "destination": "/casos/oferta-vinculante-confidencial-impago-alquiler.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog-irav.html",
+      "destination": "/blog-carta-actualizacion-renta-alquiler.html",
+      "permanent": true
+    },
+    {
+      "source": "/calculadora-rentabilidad-alquiler.html",
+      "destination": "/blog-calcular-rentabilidad-alquiler.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog-prohibir-mascotas-alquiler.html",
+      "destination": "/casos/contrato-alquiler-vivienda-con-mascotas.html",
+      "permanent": true
+    },
+    {
+      "source": "/casos/modelo-contrato-alquiler-vivienda-habitual.html",
+      "destination": "/blog-como-hacer-contrato-alquiler-vivienda.html",
+      "permanent": true
+    },
+    {
+      "source": "/casos/contrato-alquiler-habitacion-estudiantes.html",
+      "destination": "/casos/contrato-alquiler-habitacion-piso-compartido.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog-temporada.html",
+      "destination": "/blog-alquiler-temporada-o-turistico.html",
+      "permanent": true
+    },
+    {
+      "source": "/casos/contrato-alquiler-temporada-estudiantes.html",
+      "destination": "/casos/contrato-alquiler-temporada-por-trabajo.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog-fianza-alquiler-habitacion.html",
+      "destination": "/blog-habitacion.html",
       "permanent": true
     }
   ],

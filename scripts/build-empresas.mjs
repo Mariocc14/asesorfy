@@ -58,7 +58,7 @@ function searchIndex() {
     ["Kit Impago alquiler + MASC", "El escrito obligatorio antes de reclamar un impago de alquiler en el juzgado.", "/generador.html#ovc-impago", "impago inquilino no paga desahucio masc oferta vinculante burofax alquiler renta"],
     ["Contrato de alquiler de habitación", "Para alquilar por habitaciones con el régimen legal correcto.", "/generador.html#contrato-habitacion", "habitacion piso compartido contrato alquiler"],
     ["Contrato de alquiler de temporada", "Alquiler por temporada con su causa bien justificada.", "/generador.html#contrato-temporada", "temporada estudiantes trabajo contrato alquiler"],
-    ["Calculadora de rentabilidad del alquiler", "Calcula la rentabilidad bruta y neta de un piso alquilado.", "/calculadora-rentabilidad-alquiler.html", "rentabilidad calculadora alquiler inversion piso"],
+    ["Calculadora de rentabilidad del alquiler", "Calcula la rentabilidad bruta y neta de un piso alquilado.", "/blog-calcular-rentabilidad-alquiler.html#calculadora", "rentabilidad calculadora alquiler inversion piso"],
   ].map(([t, d, u, k]) => ({ t, d, u, k, g: "doc" }));
   const posts = fs.readdirSync(root).filter((f) => /^blog-.*\.html$/.test(f)).map((f) => {
     const html = read(f);
