@@ -4,8 +4,9 @@
 import fs from "node:fs";
 
 const DOMAIN = "https://asesorfy.app";
-const TODAY = "2026-12-27";
-const TODAY_TXT = "27 de diciembre de 2026";
+const TODAY_DEFAULT = "2026-12-27";
+const TODAY_TXT_DEFAULT = "27 de diciembre de 2026";
+const RDL = "https://www.boe.es/buscar/act.php?id=BOE-A-2026-20823";
 const LAU = "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003";
 const CC = "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763";
 const MASC = "https://www.boe.es/eli/es/lo/2025/01/02/1/con";
@@ -89,15 +90,16 @@ const pages = [
 
   {
     slug: "contrato-alquiler-habitacion-piso-compartido", category: "Alquiler de habitación",
+    updated: "2026-12-28", updatedTxt: "28 de diciembre de 2026",
     title: "Contrato de habitación en piso compartido: modelo 2026",
-    meta: "Contrato de habitación para piso compartido: uso exclusivo, zonas comunes, reparto de suministros, visitas, limpieza, sustitución de ocupantes e inventario.",
-    intro: "En un piso compartido los conflictos casi nunca son por la renta. Son por la limpieza, las visitas, el recibo de la luz y quién responde de lo que se rompe en el salón. Un contrato genérico no resuelve nada de eso; este modelo lo pone por delante.",
+    meta: "Contrato de habitación para piso compartido según la LAU tras el RDL 29/2026: fianza, duración, suma de rentas, suministros, visitas, limpieza e inventario.",
+    intro: "En un piso compartido los conflictos casi nunca son por la renta. Son por la limpieza, las visitas, el recibo de la luz y quién responde de lo que se rompe en el salón. Desde octubre de 2026, además, la habitación se alquila con las reglas de vivienda de la LAU. Este modelo pone ambas cosas por delante.",
     key: "contrato-habitacion", product: "Contrato de habitación", price: "9,99 €",
-    law: "Código Civil, arts. 1255 y 1542 y siguientes; autonomía de la voluntad dentro de sus límites.", lawUrl: CC,
+    law: "Ley 29/1994 LAU (arts. 2.1, 9, 11, 17.9, 18, 20 y 36) en la redacción del Real Decreto-ley 29/2026; autonomía de la voluntad dentro de sus límites.", lawUrl: LAU,
     context: [
-      "El piso compartido funciona sobre una base jurídica sencilla y una realidad complicada. La base es que cada ocupante tiene el uso exclusivo de su habitación y el uso compartido de las zonas comunes, en las condiciones que fije el contrato. La realidad es que la convivencia genera fricciones que ningún artículo del Código Civil resuelve por ti.",
-      "Por eso el contrato tiene que bajar al detalle. No basta con decir que el inquilino usará las zonas comunes: hay que decir cuáles, con qué límites de horario si los hay, cómo se reparte la limpieza y qué ocurre cuando alguien deja de cumplir. Cuanto más concreto sea el anexo de convivencia, menos veces tendrás que mediar tú.",
-      "El segundo punto crítico es la responsabilidad. Si firmas un único contrato con todos los ocupantes y la obligación de pagar la renta es solidaria, puedes reclamar el total a cualquiera de ellos. Si firmas contratos separados por habitación, cada uno responde de lo suyo y tú asumes el riesgo de las habitaciones vacías. No hay una opción mejor: hay que elegir a conciencia y escribirlo."
+      "Desde el 8 de octubre de 2026, el Real Decreto-ley 29/2026 incluye en el artículo 2 de la LAU el «arrendamiento parcial de una habitación o estancia de la vivienda». Si la habitación es la vivienda habitual del inquilino, el contrato sigue las reglas del Título II. Eso supone una mensualidad de fianza, prórrogas a voluntad del inquilino hasta cinco años y el IRAV como techo de la actualización. Hasta 2027 hay además un tope del 2 % si no hay nuevo acuerdo. Los contratos firmados antes mantienen el régimen con el que se firmaron, que para la mayoría de los tribunales era el Código Civil.",
+      "La regla nueva que más afecta al piso compartido es la del artículo 17.9: la suma de las rentas de las habitaciones alquiladas a la vez no puede superar la renta del contrato de la vivienda completa. Si el piso está en zona tensionada, se aplican además los límites de los apartados 6, 7 y 8 del artículo 17. Antes de fijar precios, suma todas las habitaciones y compáralas con esa referencia.",
+      "La ley no resuelve la convivencia. El contrato tiene que bajar al detalle: qué zonas comunes se usan, cómo se reparte la limpieza, qué pasa con las visitas y qué ocurre cuando alguien no cumple. Y hay que decidir la responsabilidad: con un único contrato conjunto y obligación solidaria puedes reclamar el total a cualquiera; con contratos separados cada uno responde de lo suyo."
     ],
     checklist: [
       "Descripción de cada habitación y de los espacios de uso compartido",
@@ -106,7 +108,9 @@ const pages = [
       "Quién responde de los daños en zonas comunes",
       "Régimen de visitas y pernoctas",
       "Procedimiento para sustituir a un ocupante que se marcha",
-      "Inventario del mobiliario común y del de cada habitación"
+      "Inventario del mobiliario común y del de cada habitación",
+      "Renta de referencia de la vivienda completa, para comprobar la suma de rentas",
+      "Fianza de una mensualidad y su depósito en el organismo autonómico"
     ],
     clauses: [
       { t: "Uso exclusivo de la habitación asignada", d: "Identifica la habitación y deja claro que ningún otro ocupante puede entrar sin permiso, ni siquiera para guardar cosas." },
@@ -115,11 +119,14 @@ const pages = [
       { t: "Limpieza y mantenimiento", d: "Turnos con calendario o servicio de limpieza contratado y repercutido. Sin sistema escrito, la limpieza acaba siendo el conflicto número uno." },
       { t: "Visitas y pernoctas", d: "Fija un límite razonable de noches al mes para invitados. Es lo que evita que una pareja se instale de hecho sin figurar en el contrato." },
       { t: "Daños en zonas comunes", d: "Responde quien lo causa. Cuando no se pueda determinar, conviene haber pactado un criterio de reparto para no dejarlo al aire." },
-      { t: "Salida anticipada y sustitución", d: "Preaviso exigible y procedimiento para que entre otro ocupante, siempre con tu consentimiento escrito." },
+      { t: "Salida anticipada y sustitución", d: "El inquilino puede desistir tras seis meses avisando con 30 días y sin indemnización (art. 11 LAU). Regula cómo entra otro ocupante, siempre con contrato nuevo y tu consentimiento escrito." },
+      { t: "Límite de la suma de rentas", d: "Declara la renta de referencia del piso completo y que la suma de las habitaciones alquiladas a la vez no la supera (art. 17.9 LAU)." },
+      { t: "Documento de finalización", d: "Al salir, ambas partes firman el estado de la habitación y de lo común. Si no se firma o no recoge daños, se presume que se entregó bien (art. 36.7 LAU)." },
       { t: "Prohibición de subarriendo", d: "Impide que el inquilino realquile su habitación por temporadas o en plataformas mientras esté fuera." }
     ],
     steps: [
       { t: "Elige el esquema de contratos", d: "Uno por habitación o uno conjunto con responsabilidad solidaria. Decide antes de redactar, porque cambia todo el documento." },
+      { t: "Comprueba la suma de rentas", d: "Suma las rentas de todas las habitaciones que vayan a estar alquiladas a la vez y compárala con la renta del piso completo. En zona tensionada, revisa también el límite del contrato anterior." },
       { t: "Calcula la cuota de suministros", d: "Mira el consumo real de los últimos doce meses y añade margen. Si te quedas corto, la revisión será conflictiva." },
       { t: "Escribe el anexo de convivencia", d: "Limpieza, ruidos, visitas, uso de la cocina, basura. Que lo firmen todos los ocupantes, no solo el que entra." },
       { t: "Levanta inventario doble", d: "Uno de la habitación y otro de las zonas comunes, con fotos fechadas. El de zonas comunes es el que te salva en las salidas." },
@@ -142,15 +149,18 @@ const pages = [
       { t: "No documentar el estado de las zonas comunes", d: "Es donde se producen la mayoría de los daños y donde menos pruebas suele haber." },
       { t: "Permitir sustituciones sin consentimiento escrito", d: "Acabas con una persona viviendo en tu piso con la que no tienes ningún contrato." },
       { t: "Dejar las visitas sin regular", d: "Una pareja que se queda cinco noches por semana es un ocupante más que no paga ni figura." },
-      { t: "Cuota de suministros calculada a la baja", d: "Genera revisiones constantes y la sensación de que cambias las reglas a mitad de contrato." }
+      { t: "Cuota de suministros calculada a la baja", d: "Genera revisiones constantes y la sensación de que cambias las reglas a mitad de contrato." },
+      { t: "Seguir usando un contrato de Código Civil", d: "Desde el 8 de octubre de 2026, un contrato con fianza libre, duración cerrada y subida pactada sin límites no encaja con la LAU. Las cláusulas contrarias a la ley no valen." }
     ],
     faqs: [
       { q: "¿Cada inquilino debe tener su propio contrato?", a: "Puede formalizarse por habitaciones o mediante un contrato conjunto. Lo decisivo es que quede claro el espacio asignado a cada uno y si la responsabilidad por la renta es solidaria." },
       { q: "¿Quién paga un daño en una zona común?", a: "Responde quien lo causó. Cuando no puede determinarse, se aplica el criterio de reparto que hayáis pactado; sin pacto, la discusión queda abierta." },
       { q: "¿Puedo limitar las visitas y las pernoctas?", a: "Sí, siempre que el límite sea razonable y esté escrito. Prohibir cualquier visita sería desproporcionado; fijar un máximo de noches al mes es habitual y admisible." },
-      { q: "¿Qué hago si un inquilino se va a mitad de curso?", a: "Aplica el preaviso pactado y el procedimiento de sustitución. Si permites que entre otra persona, firma un contrato nuevo con ella en lugar de dejarla entrar de hecho." },
+      { q: "¿Qué hago si un inquilino se va a mitad de curso?", a: "Si el contrato es de vivienda habitual, puede irse tras seis meses avisando con 30 días; si es temporal, tras un mes avisando con 10 días, en ambos casos sin indemnización. Después aplica el procedimiento de sustitución. Si permites que entre otra persona, firma un contrato nuevo con ella en lugar de dejarla entrar de hecho." },
       { q: "¿Puede un inquilino realquilar su habitación mientras está fuera?", a: "Solo si el contrato lo permite. Lo habitual y recomendable es prohibir expresamente el subarriendo y la cesión sin consentimiento escrito del propietario." },
-      { q: "¿Puedo firmar solo por el curso académico?", a: "Sí. Es uno de los motivos por los que este régimen resulta útil: puedes fijar fechas concretas de inicio y fin sin prórroga tácita, siempre que lo escribas." },
+      { q: "¿El alquiler de habitaciones se rige por la LAU?", a: "Sí, en los contratos firmados desde el 8 de octubre de 2026. El Real Decreto-ley 29/2026 incluyó la habitación en el artículo 2 de la LAU como arrendamiento de vivienda habitual, o como vivienda temporal si el inquilino está desplazado de su domicilio por una causa acreditable." },
+      { q: "¿Puedo firmar solo por el curso académico?", a: "Si el estudiante mantiene su domicilio habitual en otro lugar y está desplazado por los estudios, encaja en la vivienda temporal: más de 31 días y hasta 12 meses, con la causa acreditada en el contrato (por ejemplo, la matrícula). Si la habitación es su vivienda habitual, el inquilino puede prorrogar hasta cinco años." },
+      { q: "¿Cuánto puedo cobrar en total por las habitaciones?", a: "La suma de las rentas de las habitaciones alquiladas a la vez no puede superar la renta del contrato de la vivienda completa (art. 17.9 LAU). En zona tensionada se aplican además los límites del artículo 17.6, 17.7 y 17.8." },
       { q: "¿Puede el estudiante empadronarse en la habitación?", a: "El empadronamiento depende del ayuntamiento y de la residencia efectiva, no de tu autorización. Conviene dejar la posición de cada parte reflejada en el contrato para evitar sorpresas." }
     ],
     guides: [
@@ -165,71 +175,74 @@ const pages = [
   /* ──────────────────────────────── TEMPORADA ──────────────────────────────── */
   {
     slug: "contrato-alquiler-temporada-por-trabajo", category: "Alquiler de temporada",
+    updated: "2026-12-28", updatedTxt: "28 de diciembre de 2026",
     title: "Contrato de alquiler de temporada por trabajo o estudios 2026",
-    meta: "Contrato de temporada por desplazamiento laboral: causa temporal acreditable, domicilio habitual del inquilino, duración determinada, fianza de dos mensualidades.",
-    intro: "El alquiler de temporada por motivos de trabajo es válido y útil, pero se sostiene sobre una sola pieza: la causa de temporalidad. Si esa causa no está bien acreditada en el contrato, lo que tienes es un contrato de vivienda habitual con otro nombre.",
+    meta: "Contrato de vivienda temporal por trabajo o estudios tras el RDL 29/2026: causa acreditable, hasta 12 meses, fianza de una mensualidad y documento de salida.",
+    intro: "El alquiler de temporada por trabajo o estudios sigue siendo válido, pero desde el 8 de octubre de 2026 se llama arrendamiento de vivienda temporal y tiene reglas nuevas. Todo se sostiene sobre una pieza: la causa del desplazamiento. Si no está en el contrato y no puedes acreditarla, la ley lo trata como vivienda habitual desde el primer día.",
     key: "contrato-temporada", product: "Contrato de temporada", price: "9,99 €",
-    law: "Ley 29/1994 LAU, arts. 3 y 36: arrendamiento para uso distinto del de vivienda.", lawUrl: LAU,
+    law: "Ley 29/1994 LAU (arts. 2.3, 7, 9 bis, 11, 17.8, 21 bis y 36) en la redacción del Real Decreto-ley 29/2026.", lawUrl: RDL,
     context: [
-      "El artículo 3 de la LAU define el arrendamiento para uso distinto del de vivienda como aquel que, recayendo sobre una edificación, tiene como destino primordial uno distinto del de satisfacer la necesidad permanente de vivienda del arrendatario. Ahí encajan los alquileres de temporada, incluidos los que responden a un desplazamiento laboral.",
-      "Ese régimen es notablemente más favorable para el propietario: se rige por la voluntad de las partes, no hay prórrogas obligatorias de cinco o siete años, la fianza es de dos mensualidades y el plazo es el que se pacte. Por eso mismo los tribunales examinan con lupa si la temporalidad es real o es una etiqueta para esquivar el Título II.",
-      "La prueba de esa temporalidad no está en el título del documento. Está en que el inquilino conserve su domicilio habitual en otro sitio, en que exista una causa concreta y verificable, y en que la duración del contrato guarde relación con esa causa. Un contrato de temporada de tres años para un desplazamiento laboral indefinido tiene muy poca defensa."
+      "Hasta octubre de 2026, el alquiler de temporada era un arrendamiento para uso distinto de vivienda (art. 3 LAU), con libertad de pactos y dos mensualidades de fianza. El Real Decreto-ley 29/2026 lo convirtió en arrendamiento de vivienda temporal (art. 2.3 LAU): el que cubre la necesidad de vivienda de alguien temporalmente desplazado de su domicilio habitual por una causa justificada y acreditable. Vale para la vivienda completa o para una habitación.",
+      "El artículo 7.2 exige que el contrato recoja de forma expresa la causa, que sea real y acreditable, y pone la carga de la prueba en el arrendador. Sin esa causa, el contrato se somete a las reglas de vivienda habitual con efectos retroactivos a la firma. La duración tiene que superar los 31 días y, como regla general, no pasar de 12 meses en total con las prórrogas (art. 9 bis). Si se superan los 12 meses sin justificación o se encadenan más de dos contratos seguidos con el mismo inquilino, el primero se considera de vivienda habitual.",
+      "Los contratos de temporada firmados antes del 8 de octubre de 2026 conservan su régimen hasta que acabe el plazo pactado y después se extinguen sin prórroga (DT 8.ª LAU). Si lo renuevas, el nuevo ya es de vivienda temporal. Las comunidades autónomas pueden tener normas propias sobre alquiler temporal, que se aplican en su territorio."
     ],
     checklist: [
-      "Documento que acredite el desplazamiento: contrato, carta de la empresa, proyecto u obra",
-      "Domicilio habitual y permanente del inquilino, distinto del inmueble arrendado",
-      "Fechas de inicio y fin coherentes con la duración del desplazamiento",
-      "Renta y periodo al que corresponde: mensual, quincenal o por estancia",
-      "Fianza de dos mensualidades conforme al art. 36 LAU",
-      "Inventario del mobiliario y estado de entrega",
+      "Causa concreta del desplazamiento: contrato de trabajo, carta de la empresa, matrícula, tratamiento médico u obra",
+      "Documento que la acredita, con fechas, y copia guardada con los datos mínimos necesarios",
+      "Domicilio habitual del inquilino, distinto del inmueble arrendado",
+      "Fechas de inicio y fin: más de 31 días y, como regla, no más de 12 meses",
+      "Renta mensual y, si hubo contratos temporales anteriores en la vivienda, la renta del último",
+      "Fianza de una mensualidad y, si se pacta, garantía adicional de una como máximo",
+      "Inventario del mobiliario y lecturas de contadores",
       "Registro o comunicación que exija tu comunidad autónoma o tu ayuntamiento"
     ],
     clauses: [
-      { t: "Causa de temporalidad acreditada", d: "Describe el motivo concreto del desplazamiento y anexa el documento que lo respalda. Es la cláusula que sostiene todo el contrato." },
-      { t: "Domicilio habitual del arrendatario", d: "Debe constar que el inquilino mantiene su residencia habitual en otra dirección. Sin este dato, la temporalidad se debilita." },
-      { t: "Duración determinada sin prórroga tácita", d: "Fechas concretas de inicio y fin. La permanencia posterior exige un acuerdo escrito nuevo, nunca un silencio." },
-      { t: "Renta y periodo", d: "Deja claro si la renta es mensual, quincenal o por la estancia completa, y cómo se prorratean los periodos incompletos." },
-      { t: "Fianza de dos mensualidades", d: "En uso distinto del de vivienda el artículo 36 de la LAU fija dos mensualidades, no una." },
-      { t: "Obligaciones del arrendatario", d: "Conservar el inmueble, destinarlo solo al uso pactado, no hacer obras, no subarrendar y devolverlo en el mismo estado." },
-      { t: "Registros y autorizaciones", d: "Si el inmueble se comercializa en plataformas, comprueba los registros autonómicos y locales aplicables." },
+      { t: "Causa del desplazamiento y su acreditación", d: "Describe el motivo concreto y cómo se acredita. Es la cláusula que sostiene todo el contrato y la que tendrás que probar tú." },
+      { t: "Domicilio habitual del arrendatario", d: "Debe constar que el inquilino mantiene su residencia habitual en otra dirección durante el contrato." },
+      { t: "Duración y prórroga expresa", d: "Fechas concretas, más de 31 días y hasta 12 meses. Si la causa sigue, se puede prorrogar por acuerdo escrito sin pasar de 12 meses en total, salvo que la causa subsista y se justifique." },
+      { t: "Renta y contratos sucesivos", d: "Si la vivienda ya se alquiló antes con contratos temporales, la renta del nuevo no puede subir más que el IRAV (art. 17.8 LAU)." },
+      { t: "Fianza y garantías", d: "Una mensualidad de fianza al ser arrendamiento de vivienda, y una garantía adicional de una mensualidad como máximo. No se puede exigir seguro de impago (art. 36.5)." },
+      { t: "Conservación y reparaciones", d: "El arrendador conserva la vivienda y paga incluso las pequeñas reparaciones; debe responder en 5 días hábiles o el inquilino podrá repararlo y descontarlo (art. 21 bis)." },
+      { t: "Desistimiento", d: "El inquilino puede irse tras un mes desde la firma, avisando con 10 días y sin indemnización (art. 11.2 LAU)." },
+      { t: "Documento de finalización", d: "Al terminar, ambas partes firman el estado de la vivienda. Si no se firma o no recoge daños, se presume que se entregó bien (art. 36.7)." },
       { t: "Resolución y MASC", d: "Antes de acudir al juzgado por vía civil hay que intentar un medio adecuado de solución de controversias, conforme a la Ley Orgánica 1/2025." }
     ],
     steps: [
-      { t: "Verifica que la causa es real", d: "Pide el documento que acredite el desplazamiento. Si el inquilino no puede aportarlo, replantea el tipo de contrato." },
-      { t: "Ajusta la duración a la causa", d: "Si el desplazamiento es de nueve meses, el contrato debe ser de nueve meses. La coherencia entre causa y plazo es lo que se examina." },
-      { t: "Haz constar el domicilio habitual", d: "Que figure la dirección donde el inquilino mantiene su residencia permanente, con su documentación de respaldo." },
-      { t: "Calcula la fianza correcta", d: "Dos mensualidades. Es uno de los errores más repetidos al copiar plantillas de vivienda habitual." },
+      { t: "Verifica que la causa es real", d: "Pide el documento que acredite el desplazamiento y sus fechas. Si el inquilino no puede aportarlo, el contrato adecuado es el de vivienda habitual." },
+      { t: "Ajusta la duración a la causa", d: "Si el desplazamiento es de nueve meses, el contrato debe ser de nueve meses. Nunca por debajo de 31 días ni, como regla, por encima de 12 meses." },
+      { t: "Haz constar el domicilio habitual", d: "Que figure la dirección donde el inquilino mantiene su residencia, con su documentación de respaldo." },
+      { t: "Calcula fianza y garantía", d: "Una mensualidad de fianza y, si quieres, otra como máximo de garantía adicional. Confirma el depósito con el organismo de fianzas de tu comunidad." },
       { t: "Comprueba los registros aplicables", d: "El procedimiento estatal del RD 1312/2024 fue anulado por el Tribunal Supremo en 2026, pero los registros autonómicos y municipales siguen vigentes." },
-      { t: "Levanta inventario y lecturas", d: "Fotos fechadas y lecturas de contadores a la entrada y a la salida." }
+      { t: "Levanta inventario y lecturas", d: "Fotos fechadas y lecturas de contadores a la entrada; a la salida, el documento de finalización firmado por los dos." }
     ],
     table: {
-      title: "Temporada frente a vivienda habitual", caption: "Temporada frente a vivienda habitual: las diferencias que cambian el contrato.",
-      head: ["Aspecto", "Temporada (art. 3 LAU)", "Vivienda habitual (Título II LAU)"],
+      title: "Temporada antes y después del 8 de octubre de 2026", caption: "Contrato de temporada anterior frente a vivienda temporal: lo que cambia el contrato.",
+      head: ["Aspecto", "Temporada anterior (art. 3 LAU)", "Vivienda temporal (desde el 8/10/2026)"],
       rows: [
-        ["Prórroga obligatoria", "No existe", "Hasta 5 o 7 años"],
-        ["Fianza legal", "2 mensualidades (art. 36)", "1 mensualidad (art. 36)"],
-        ["Duración", "La pactada, ligada a la causa", "Mínimo legal con prórrogas"],
-        ["Actualización de la renta", "Libertad de pactos", "IRAV en contratos posteriores al 26/05/2023"],
-        ["Qué lo define", "La causa temporal y el domicilio habitual del inquilino", "El destino de vivienda permanente"]
+        ["Naturaleza", "Uso distinto de vivienda", "Arrendamiento de vivienda (arts. 2.3 y 7)"],
+        ["Causa", "Necesidad temporal", "Expresa, real y acreditable; la prueba es del arrendador"],
+        ["Duración", "La pactada", "Más de 31 días y, como regla, hasta 12 meses"],
+        ["Fianza legal", "2 mensualidades", "1 mensualidad, más garantía de 1 como máximo"],
+        ["Encadenar contratos", "Sin límite expreso", "Más de dos seguidos: el primero es vivienda habitual"],
+        ["Desistimiento", "Según contrato", "Tras un mes, con 10 días de aviso y sin indemnización"]
       ]
     },
     mistakes: [
-      { t: "Etiquetar como temporada una necesidad permanente", d: "Es el fraude que más se detecta. Si el inquilino vive ahí y no tiene otro domicilio, el juez aplicará el Título II de la LAU." },
-      { t: "Duración incoherente con la causa", d: "Un contrato de temporada renovado año tras año delata que la temporalidad era ficticia." },
-      { t: "Fianza de una sola mensualidad", d: "En uso distinto del de vivienda son dos. Copiar la plantilla equivocada te deja con menos garantía de la que la ley te reconoce." },
-      { t: "No anexar la prueba del desplazamiento", d: "Sin documento que respalde la causa, la cláusula es una declaración de intenciones." },
-      { t: "Dejar que el inquilino se quede sin nuevo contrato", d: "La permanencia consentida después del vencimiento puede derivar en tácita reconducción, ya fuera del plazo que habías previsto." }
+      { t: "No escribir la causa o no poder acreditarla", d: "El artículo 7.2 convierte el contrato en vivienda habitual desde la firma, con sus cinco años de plazo." },
+      { t: "Encadenar contratos con el mismo inquilino", d: "Con más de dos contratos temporales seguidos, o más de 12 meses sin justificación, el primero se considera de vivienda habitual." },
+      { t: "Pedir dos mensualidades de fianza", d: "Era la regla del régimen anterior. En vivienda temporal, la fianza es de una mensualidad y la garantía adicional no puede superar otra." },
+      { t: "Cobrar gastos de gestión o exigir seguro de impago", d: "Los gastos de gestión y formalización no se pueden repercutir (art. 20.2) y el seguro de impago no se puede exigir (art. 36.5)." },
+      { t: "Dejar que el inquilino se quede sin nuevo acuerdo", d: "La prórroga tiene que ser expresa. Una permanencia consentida sin papeles puede acabar discutiéndose como vivienda habitual." }
     ],
     faqs: [
-      { q: "¿Qué hace válido un contrato de temporada?", a: "Que exista una causa temporal real y acreditada, que el inquilino conserve su domicilio habitual en otro lugar y que la duración pactada sea coherente con esa causa." },
-      { q: "¿Cuánta fianza corresponde en un alquiler de temporada?", a: "Dos mensualidades de renta, conforme al artículo 36 de la LAU para los arrendamientos de uso distinto del de vivienda, sin perjuicio de las garantías adicionales que se pacten." },
-      { q: "¿Puede prorrogarse un contrato de temporada?", a: "No de forma tácita. Si ambas partes quieren continuar, lo correcto es firmar un acuerdo escrito nuevo que vuelva a justificar la causa temporal." },
+      { q: "¿Qué hace válido un contrato de temporada en 2026?", a: "Que recoja de forma expresa una causa de desplazamiento real y acreditable, que el inquilino mantenga su domicilio habitual en otro lugar y que la duración supere los 31 días y, como regla, no pase de 12 meses (arts. 7 y 9 bis LAU)." },
+      { q: "¿Cuánta fianza corresponde en un alquiler de temporada?", a: "En los contratos firmados desde el 8 de octubre de 2026 la vivienda temporal es arrendamiento de vivienda: una mensualidad de fianza legal y, si se pacta, una garantía adicional de una mensualidad como máximo. Los contratos de temporada anteriores exigían dos mensualidades." },
+      { q: "¿Puede prorrogarse un contrato de temporada?", a: "Sí, pero solo por acuerdo expreso y si la causa sigue, sin superar en total 12 meses salvo que la causa de temporalidad subsista y se justifique. No hay prórroga tácita." },
+      { q: "¿Qué pasa con mi contrato de temporada firmado antes de octubre de 2026?", a: "Conserva su régimen hasta que termine el plazo pactado y después se extingue sin prórroga (DT 8.ª LAU). Si lo renuevas, el nuevo contrato ya es de vivienda temporal." },
       { q: "¿Necesito registrar el inmueble?", a: "El procedimiento estatal del RD 1312/2024 fue anulado por el Tribunal Supremo en 2026, pero siguen vigentes los registros y licencias de las comunidades autónomas y los ayuntamientos. Comprueba los de tu zona." },
-      { q: "¿Qué pasa si el inquilino se queda al terminar el contrato?", a: "Si permanece con tu consentimiento y no reclamas el inmueble, puede nacer un nuevo arrendamiento por tácita reconducción del artículo 1566 del Código Civil. Conviene requerir la devolución por escrito." },
-      { q: "¿Alquilar a estudiantes es siempre contrato de temporada?", a: "No. Lo es cuando cedes la vivienda completa por el periodo académico y el estudiante mantiene su domicilio habitual en otro lugar. Si alquilas habitaciones sueltas, el régimen aplicable es el del Código Civil." },
-      { q: "¿Qué documento acredita la causa académica?", a: "La matrícula, la carta de admisión del centro, el convenio de prácticas o la documentación del programa de intercambio. Conviene anexarla al contrato." },
-      { q: "¿Puedo pedir aval a los padres?", a: "Sí. Es una garantía adicional habitual en este perfil de inquilino. Debe constar por escrito, identificando al avalista y el alcance de lo que garantiza." },
-      { q: "¿Qué hago si el estudiante quiere quedarse el verano?", a: "Firma un acuerdo escrito para ese periodo o un contrato nuevo. Permitir que se quede sin documentar puede derivar en tácita reconducción." }
+      { q: "¿Puede el inquilino irse antes de tiempo?", a: "Sí. Pasado un mes desde la firma puede desistir avisando con 10 días de antelación, y no tiene que pagar indemnización (art. 11.2 y 3 LAU)." },
+      { q: "¿Alquilar a estudiantes es contrato de temporada?", a: "Lo es cuando el estudiante está desplazado de su domicilio habitual por los estudios y lo acredita, por ejemplo con la matrícula. Vale para la vivienda completa o para una habitación." },
+      { q: "¿Puedo pedir aval a los padres?", a: "Sí, como garantía adicional, por escrito y sin superar una mensualidad de renta en vivienda temporal." }
     ],
     guides: [
       ["blog-alquiler-temporada-o-turistico.html", "Alquiler de temporada o turístico: diferencias"],
@@ -325,6 +338,7 @@ const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(
 const css = `:root{--ink:#0e1a2b;--muted:#5b6776;--line:#e2e8f0;--soft:#f6f8fb;--accent:#1f5fa6;--dark:#163f6e;--ok:#1d7a52}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);line-height:1.65;background:#fff}a{color:var(--accent)}.wrap{max-width:920px;margin:auto;padding:0 24px}header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.94);z-index:3}.nav{height:64px;display:flex;align-items:center;justify-content:space-between}.brand{font-family:Fraunces,serif;font-size:21px;font-weight:600;text-decoration:none;color:var(--ink)}.navlinks{display:flex;gap:16px;font-size:14px}.navlinks a{text-decoration:none;color:#334155}.hero{padding:56px 0 30px}.eyebrow{text-transform:uppercase;letter-spacing:.14em;color:var(--accent);font-weight:700;font-size:12px}h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.16}h1{font-size:clamp(32px,5.4vw,48px);margin:14px 0 18px}h2{font-size:27px;margin:50px 0 16px}h3{font-size:17px;margin:0 0 8px}.lead{font-size:19px;color:var(--muted);max-width:720px}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.fact,.card{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--soft)}.fact b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:5px}.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:10px;margin-top:8px}.cta:hover{background:var(--dark)}.price{margin-left:12px;color:var(--muted);font-size:14px}.body p{margin:0 0 16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card h3{margin:0 0 10px;font-size:17px}.card p{margin:0;font-size:14.5px;color:var(--muted)}.card ul,.check{margin:0;padding-left:20px}.card li,.check li{margin:8px 0}ol.steps{margin:0;padding-left:22px}ol.steps li{margin:0 0 14px}ol.steps b{display:block}ol.steps span{color:var(--muted);font-size:15px}.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px}th,td{text-align:left;padding:11px 15px;border-bottom:1px solid var(--line);vertical-align:top}thead th{background:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}tbody tr:last-child td{border-bottom:none}caption{caption-side:bottom;text-align:left;padding:10px 15px;font-size:12.5px;color:var(--muted);background:var(--soft);border-top:1px solid var(--line)}.source{border-left:4px solid var(--accent);padding:14px 18px;background:#eef4fb;border-radius:0 10px 10px 0}.faq details{border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin:10px 0}.faq summary{font-weight:700;cursor:pointer}.faq p{margin:10px 0 0;color:var(--muted)}.guides{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}.guides a{border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;font-weight:600;font-size:15px}.related{display:grid;grid-template-columns:1fr 1fr;gap:12px}.related a{border:1px solid var(--line);border-radius:10px;padding:16px;text-decoration:none;font-weight:600}.note{font-size:13px;color:var(--muted);margin-top:34px;border-top:1px solid var(--line);padding-top:18px}footer{margin-top:64px;padding:30px 0;background:var(--ink);color:#a5b4c7;font-size:13px}footer a{color:#9fb0c6}@media(max-width:700px){.facts,.grid,.related,.guides{grid-template-columns:1fr}.navlinks{display:none}}`;
 
 function render(p) {
+  const TODAY = p.updated || TODAY_DEFAULT, TODAY_TXT = p.updatedTxt || TODAY_TXT_DEFAULT;
   const url = `${DOMAIN}/casos/${p.slug}.html`;
   const priceLabel = p.free ? "Gratis · a cambio de tu email" : `${p.price} · pago único`;
   const offer = p.free
@@ -384,7 +398,7 @@ for (const page of pages) fs.writeFileSync(`casos/${page.slug}.html`, render(pag
 
 let sitemap = fs.readFileSync("sitemap.xml", "utf8");
 sitemap = sitemap.replace(/\n?\s*<!-- Programmatic use-case pages -->[\s\S]*?<!-- End programmatic use-case pages -->\s*/g, "\n");
-const urls = pages.map(p => `  <url><loc>${DOMAIN}/casos/${p.slug}.html</loc><lastmod>${TODAY}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`).join("\n");
+const urls = pages.map(p => `  <url><loc>${DOMAIN}/casos/${p.slug}.html</loc><lastmod>${p.updated || TODAY_DEFAULT}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`).join("\n");
 sitemap = sitemap.replace("</urlset>", `  <!-- Programmatic use-case pages -->\n${urls}\n  <!-- End programmatic use-case pages -->\n</urlset>`);
 fs.writeFileSync("sitemap.xml", sitemap);
 console.log(`Generadas ${pages.length} landings de casos y actualizado sitemap.xml`);
