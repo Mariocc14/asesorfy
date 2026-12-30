@@ -332,6 +332,8 @@
     r.readAsArrayBuffer(fl);
   }
   $('[data-n43-sample]', app).addEventListener('click', function () { load(sample(), 'ejemplo-norma43.n43'); });
+  // Enlace directo a la demo: /herramientas/norma-43-a-excel#ejemplo
+  if (location.hash === '#ejemplo') load(sample(), 'ejemplo-norma43.n43');
   $('[data-n43-paste]', app).addEventListener('click', function () {
     var ta = $('textarea', app); ta.hidden = !ta.hidden; if (!ta.hidden) ta.focus();
   });
