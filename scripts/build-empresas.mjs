@@ -26,6 +26,7 @@ const ICON = {
   t_privacidad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>',
   t_aviso: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/></svg>',
   t_cookies: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.5A9 9 0 1 1 11.5 3a3 3 0 0 0 3.5 3.5 3 3 0 0 0 3.5 3.5 3 3 0 0 0 2.5 2.5z"/><path d="M8.5 9.5h.01M12 15h.01M8 15.5h.01M16 15h.01"/></svg>',
+  t_banco: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg>',
   guide: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>',
 };
 
@@ -37,6 +38,9 @@ const TOOLS = [
   { slug: "traductor-legal", ic: "t_traducir", name: "Traductor legal", short: "Entender un texto legal",
     line: "Condiciones, cláusulas o cartas oficiales explicadas parte por parte, en lenguaje claro.",
     kw: "traducir texto legal lenguaje claro entender clausula explicar contrato condiciones generales carta hacienda notificacion jerga juridica" },
+  { slug: "norma-43-a-excel", ic: "t_banco", name: "Norma 43 a Excel", short: "Norma 43 a Excel",
+    line: "Abre el fichero Norma 43 del banco, comprueba que el saldo cuadra y descárgalo en Excel o CSV.",
+    kw: "norma 43 cuaderno 43 n43 aeb 43 extracto bancario fichero banco excel csv convertir validar conciliacion bancaria movimientos contabilidad asesoria" },
   { slug: "generador-politica-privacidad", ic: "t_privacidad", name: "Generador de política de privacidad", short: "Política de privacidad",
     line: "Una política de privacidad para tu web adaptada al RGPD y a la LOPDGDD, lista para copiar.",
     kw: "politica de privacidad rgpd lopd lopdgdd proteccion de datos web texto legal generador gratis formulario newsletter" },
@@ -403,12 +407,170 @@ ${footer()}`;
   return page(h, body);
 }
 
+/* ---------- Página de herramienta: Norma 43 ---------- */
+const N43_CONCEPTOS = [["01", "Talones, reintegros"], ["02", "Abonarés, entregas, ingresos"], ["03", "Domiciliados, recibos, letras, pagos por su cuenta"], ["04", "Giros, transferencias, traspasos, cheques"], ["05", "Amortizaciones de préstamos, créditos, etc."], ["06", "Remesas de efectos"], ["07", "Suscripciones, dividendos pasivos, canjes"], ["08", "Dividendos, cupones, prima de junta, amortizaciones"], ["09", "Operaciones de bolsa y compraventa de valores"], ["10", "Cheques gasolina"], ["11", "Cajero automático"], ["12", "Tarjetas de crédito y débito"], ["13", "Operaciones con el extranjero"], ["14", "Devoluciones e impagados"], ["15", "Nóminas y seguros sociales"], ["16", "Timbres, corretaje, póliza"], ["17", "Intereses, comisiones, custodia, gastos e impuestos"], ["98", "Anulaciones y correcciones de asiento"], ["99", "Varios"]];
+const N43_REGISTROS = [
+  ["11", "Cabecera de cuenta", "Una por cuenta", "Entidad (3-6), oficina (7-10), cuenta (11-20), fechas inicial y final AAMMDD (21-32), signo y saldo inicial (33-47), divisa (48-50), modalidad (51) y nombre del titular (52-77)."],
+  ["22", "Principal de movimientos", "Uno por apunte", "Oficina de origen (7-10), fecha de operación y fecha valor (11-22), concepto común (23-24) y propio (25-27), debe o haber (28), importe (29-42), documento y referencias (43-80)."],
+  ["23", "Complementario de concepto", "Hasta 5 por apunte, opcional", "Código de dato 01 a 05 (3-4) y dos textos de 38 caracteres (5-42 y 43-80) con la descripción del movimiento."],
+  ["24", "Equivalencia de importe", "Opcional", "Solo si la operación se hizo en otra divisa: clave de la divisa de origen (5-7) e importe en esa divisa (8-21)."],
+  ["33", "Final de cuenta", "Una por cuenta", "Número de apuntes y total del debe (21-39), del haber (40-58), signo y saldo final (59-73) y divisa (74-76)."],
+  ["88", "Fin de fichero", "Uno al final", "Dieciocho nueves (3-20) y el número de registros del fichero sin contar el propio 88 (21-26)."],
+];
+const N43 = {
+  title: "Norma 43 a Excel gratis: visor y validador de ficheros N43 | Asesorfy",
+  desc: "Abre el fichero Norma 43 (Cuaderno 43) de tu banco, comprueba que los totales y el saldo cuadran y descárgalo en Excel o CSV. Gratis, sin registro y sin subir el fichero.",
+  faq: [
+    ["¿Qué es un fichero Norma 43?", "Es el formato estándar de la banca española para enviar los movimientos de una cuenta corriente: un fichero de texto con registros de 80 caracteres, definido en el Cuaderno 43 de la AEB, la CECA y la UNACC. Los programas de contabilidad lo usan para importar extractos y conciliar el banco sin teclear apuntes."],
+    ["¿Se sube mi fichero a algún servidor?", "No. El fichero se lee y se valida dentro de tu navegador, y el Excel también se genera ahí. Asesorfy no recibe ni guarda tus movimientos bancarios."],
+    ["¿Qué significa que el fichero no cuadra?", "Que lo que declara el propio fichero no coincide con sus movimientos: el número de apuntes o los totales del debe y del haber del registro 33, el saldo final frente a saldo inicial más haber menos debe, o el número de registros del 88. Suele pasar cuando el fichero se ha editado a mano, se ha cortado al copiarlo o junta periodos distintos."],
+    ["¿Qué extensión tiene un fichero Norma 43?", "Depende del banco: .n43, .txt, .q43, .aeb o incluso sin extensión. Lo que importa es el contenido: líneas de texto de 80 caracteres que empiezan por 11, 22, 23, 24, 33 u 88."],
+    ["¿El Excel sirve para importar en mi programa de contabilidad?", "Si tu programa importa Norma 43 directamente, usa el fichero original del banco: el Excel sirve para revisarlo, buscar un movimiento, conciliar o preparar una importación en programas que leen hojas de cálculo. Incluye fecha de operación, fecha valor, conceptos, importe con signo, debe, haber y saldo después de cada apunte."],
+    ["¿Puedo convertir un extracto en PDF a Norma 43?", "Con esta herramienta no: necesita el fichero Norma 43 que genera el banco. Estamos preparando un convertidor de extractos en PDF a Norma 43 y Excel; si te interesa, déjanos tu email en esta página y te avisamos."],
+    ["¿Por qué salen mal las eñes o las tildes?", "El cuaderno pide texto ASCII con el código de página 850 de MS-DOS, pero cada banco lo genera a su manera. La herramienta detecta UTF-8, Windows-1252 y el código 850, y elige el que da texto legible."],
+  ],
+};
+
+function n43Page() {
+  const slug = "norma-43-a-excel", t = TOOLS.find((x) => x.slug === slug), url = toolUrl(t);
+  const howLd = { "@context": "https://schema.org", "@type": "HowTo", name: "Cómo convertir un fichero Norma 43 a Excel", step: [
+    { "@type": "HowToStep", name: "Descarga el fichero", text: "Descarga los movimientos de la cuenta en formato Norma 43 desde la banca online de empresa." },
+    { "@type": "HowToStep", name: "Ábrelo en la herramienta", text: "Arrástralo a la herramienta o elígelo desde tu ordenador. Se lee en el navegador, sin subirlo." },
+    { "@type": "HowToStep", name: "Revisa la validación", text: "Comprueba que la estructura, los totales del debe y del haber y el saldo final cuadran." },
+    { "@type": "HowToStep", name: "Descarga el Excel", text: "Descarga los movimientos en Excel (.xlsx) o CSV, con fechas, conceptos, importes y saldo." } ] };
+  const h = head({ title: N43.title, desc: N43.desc, url, jsonld: [appLd(t, url), faqLd(N43.faq), howLd, crumbLd(t.name, url)], extra: `<style>
+.n43-in{max-width:none}
+.n43-drop{border:2px dashed var(--line-2);border-radius:var(--radius);padding:34px 20px;text-align:center;background:var(--bg-soft);transition:background .15s,border-color .15s}
+.n43-drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.n43-drop p{margin:10px 0 0;color:var(--muted);font-size:14px}
+.n43-alt{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.n43-in textarea{width:100%;margin-top:14px;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line-2);border-radius:10px;padding:12px;white-space:pre;overflow:auto}
+.n43-out{margin-top:22px;margin-bottom:64px}
+.n43-status{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:12px;border:1px solid}
+.n43-status span{font-size:13px;color:var(--muted);word-break:break-all}
+.n43-status.ok{background:#ecf7f1;border-color:#b7e0c9}.n43-status.ok b{color:var(--ok)}
+.n43-status.warn{background:#fff6ea;border-color:#f6d3a8}.n43-status.warn b{color:var(--warn)}
+.n43-status.err{background:#fdeeed;border-color:#f3c1bc}.n43-status.err b{color:var(--bad)}
+.n43-alert{padding:14px 16px;border-radius:12px;background:#fdeeed;border:1px solid #f3c1bc;font-size:14.5px}
+.n43-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.n43-accounts{display:grid;gap:12px}
+.n43-acc{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.n43-acc-h{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}.n43-acc-h span{font-size:13px;color:var(--muted)}
+.n43-acc dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0}
+.n43-acc dt{font-size:12px;color:var(--muted)}.n43-acc dd{margin:2px 0 0;font-weight:600;font-variant-numeric:tabular-nums}
+.n43-acc small{font-weight:600;font-size:11.5px}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+.n43-h{font-family:var(--serif);font-size:19px;margin:24px 0 10px}
+.n43-issues{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.n43-issues li{font-size:14px;padding:9px 12px;border-radius:9px;background:var(--bg-soft);border-left:3px solid var(--line-2)}
+.n43-issues li span{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:2px}
+.n43-issues li.error{border-left-color:var(--bad)}.n43-issues li.error span{color:var(--bad)}
+.n43-issues li.warn{border-left-color:var(--warn)}.n43-issues li.warn span{color:var(--warn)}
+.n43-issues li.ok{border-left-color:var(--ok)}.n43-issues li.ok span{color:var(--ok)}
+.n43-table{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.n43-table table,.n43-spec{width:100%;border-collapse:collapse;font-size:13.5px}
+.n43-table th,.n43-table td,.n43-spec th,.n43-spec td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.n43-table th,.n43-spec th{background:var(--bg-soft);font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+.n43-table td{white-space:nowrap}.n43-table td:nth-child(3){white-space:normal;min-width:260px}
+.n43-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.n43-c{display:block;font-size:11.5px;color:var(--muted)}
+.n43-sep td{background:var(--bg-tint);font-weight:600}
+.n43-spec code{font-weight:700}
+.n43-prose{max-width:760px}.n43-prose p,.n43-prose li{font-size:15.5px;line-height:1.65}
+.n43-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;padding:0;list-style:none;font-size:14.5px}
+@media (max-width:720px){.n43-acc dl{grid-template-columns:repeat(2,minmax(0,1fr))}.n43-cols{grid-template-columns:1fr}}
+</style>` });
+  const body = `${header("tools")}
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Migas"><a href="/">Inicio</a> / <a href="/herramientas">Herramientas</a> / ${t.name}</nav>
+    <div class="page-head">
+      <h1>Norma 43 a Excel: visor y validador gratis</h1>
+      <p class="lede">Arrastra el fichero Norma 43 que descargas de la banca online. Te enseñamos los movimientos, comprobamos que los totales y el saldo cuadran, y lo descargas en Excel o CSV.</p>
+      ${facts(["Gratis y sin registro", "El fichero no sale de tu ordenador", "Según el Cuaderno 43 de la banca española"])}
+    </div>
+    <div class="panel n43-in" data-n43>
+      <div class="n43-drop">
+        <input type="file" id="n43file" accept=".n43,.txt,.q43,.aeb,.dat,.csb,text/plain" hidden>
+        <label for="n43file" class="btn">${ICON.doc}<span>Elegir fichero Norma 43</span></label>
+        <p>o arrástralo aquí · .n43, .txt, .q43, .aeb…</p>
+      </div>
+      <div class="n43-alt"><button type="button" class="btn sm ghost" data-n43-sample data-cta="n43-ejemplo">Probar con un fichero de ejemplo</button><button type="button" class="btn sm ghost" data-n43-paste>Pegar el contenido</button></div>
+      <textarea hidden rows="8" spellcheck="false" aria-label="Contenido del fichero Norma 43" placeholder="Pega aquí el contenido del fichero: líneas que empiezan por 11, 22, 23, 33 y 88…"></textarea>
+      <p class="note">El fichero se lee en tu navegador. No se envía a ningún servidor y Asesorfy no lo guarda.</p>
+    </div>
+    <div class="panel n43-out" data-n43-out hidden aria-live="polite"></div>
+  </div>
+  <section class="soft">
+    <div class="wrap n43-prose">
+      <div class="sec-head"><h2>Qué comprueba el validador</h2></div>
+      <ul>
+        <li><b>La estructura:</b> que cada cuenta empiece con un registro 11 y termine con un 33, que los movimientos (22) y sus complementarios (23 y 24) estén en su sitio y que el fichero cierre con un 88.</li>
+        <li><b>El formato de cada línea:</b> registros de 80 caracteres, fechas AAMMDD que existen, claves de debe y haber 1 o 2, e importes numéricos.</li>
+        <li><b>Los totales:</b> que el número de apuntes y la suma del debe y del haber coincidan con lo que declara el registro 33.</li>
+        <li><b>El saldo:</b> que saldo inicial + haber − debe dé exactamente el saldo final, al céntimo.</li>
+        <li><b>El recuento:</b> que el registro 88 indique el número real de registros del fichero.</li>
+        <li><b>Las fechas:</b> avisa si un movimiento queda fuera del periodo que indica la cabecera.</li>
+      </ul>
+      <p>Cada aviso indica la línea del fichero donde está el problema, para que puedas pedir al banco un fichero nuevo o corregirlo.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap n43-prose">
+      <div class="sec-head"><h2>Cómo es un fichero Norma 43 por dentro</h2></div>
+      <p>El Norma 43, también llamado Cuaderno 43, N43 o AEB 43, es el formato que acordaron los bancos españoles (AEB, CECA y UNACC) para entregar los movimientos de una cuenta corriente. Es un fichero de texto en el que cada línea es un registro de 80 caracteres, y los dos primeros dicen de qué tipo es. Los números entre paréntesis son las posiciones de cada dato.</p>
+      <div class="n43-table"><table class="n43-spec"><thead><tr><th>Código</th><th>Registro</th><th>Cuántos</th><th>Qué contiene</th></tr></thead><tbody>
+        ${N43_REGISTROS.map(([c, n, q, d]) => `<tr><td><code>${c}</code></td><td>${n}</td><td>${q}</td><td>${d}</td></tr>`).join("")}
+      </tbody></table></div>
+      <p>Los importes van sin coma y con dos decimales: <code>00000000184050</code> son 1.840,50 €. El signo no va en el importe, sino en una clave aparte: 1 es debe (cargo) y 2 es haber (abono). Un mismo fichero puede traer varias cuentas, cada una con su 11 y su 33.</p>
+      <h3>Conceptos comunes</h3>
+      <p>Cada movimiento lleva un concepto común de dos cifras, igual en todos los bancos, y un concepto propio de tres cifras que define cada entidad:</p>
+      <ul class="n43-cols">${N43_CONCEPTOS.map(([c, n]) => `<li><code>${c}</code> ${n}</li>`).join("")}</ul>
+    </div>
+  </section>
+  <section class="soft">
+    <div class="wrap n43-prose">
+      <div class="sec-head"><h2>Cómo conseguir el fichero Norma 43 de tu banco</h2></div>
+      <ol>
+        <li>Entra en la banca online de empresa o de autónomo y ve a la cuenta.</li>
+        <li>Busca la descarga de movimientos o de ficheros. Según el banco aparece como «Norma 43», «Cuaderno 43», «N43», «AEB 43» o «fichero para contabilidad».</li>
+        <li>Elige el periodo, normalmente un mes, y descárgalo.</li>
+      </ol>
+      <p>Si solo te deja descargar PDF o Excel, pregunta en tu oficina: el cuaderno prevé que el servicio se acuerde con el banco, y algunas entidades lo tienen que activar antes.</p>
+      <form class="lock" id="espera-pdf" data-newsletter="espera-convertidor-pdf-n43" data-nl-ok="Apuntado. Te escribiremos cuando puedas probar el convertidor." style="margin-top:22px">
+        <h3>¿Te llegan extractos en PDF?</h3>
+        <p>Estamos preparando un convertidor de extractos bancarios en PDF a Norma 43 y Excel, con cuadre de saldo, pensado para asesorías y despachos que reciben los extractos de sus clientes. Déjanos tu email y te avisamos cuando puedas probarlo.</p>
+        <div class="inline"><label class="field" style="margin:0;flex:1"><span class="hp">Email</span><input type="email" name="email" placeholder="tu@despacho.com" autocomplete="email" required></label><button class="btn" type="submit">Avisadme</button></div>
+        <label class="consent" style="margin-top:10px"><input type="checkbox" name="consent" required><span>Acepto que Asesorfy me escriba sobre el convertidor y novedades. Puedo darme de baja cuando quiera (<a href="/privacidad.html">privacidad</a>).</span></label>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p data-nl-msg style="display:none;margin:4px 0 0"></p>
+      </form>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><h2>Preguntas frecuentes</h2></div>
+      ${faqHtml(N43.faq)}
+      <p class="disclaimer"><b>Herramienta informativa.</b> Valida el fichero según el Cuaderno 43 «Información normalizada de cuenta corriente» (AEB, CECA y UNACC, versión de junio de 2012). Algunos bancos añaden variaciones propias; si un aviso no te cuadra, contrasta con tu banco. No sustituye la revisión de tu asesoría.</p>
+    </div>
+  </section>
+  <section class="soft">
+    <div class="wrap">
+      <div class="sec-head"><h2>Más herramientas gratis</h2></div>
+      ${related(slug)}
+    </div>
+  </section>
+</main>
+${footer()}`;
+  return page(h, body, `<script src="/herramientas/norma43.js?v=${V}" defer></script>`);
+}
+
 /* ---------- Índice de herramientas ---------- */
 function toolsIndex() {
   const url = "/herramientas";
   const h = head({
     title: "Herramientas legales gratis para empresas y autónomos | Asesorfy",
-    desc: "Revisor de contratos con IA, traductor de textos legales y generadores de política de privacidad, aviso legal y cookies. Gratis y sin registro.",
+    desc: "Revisor de contratos con IA, traductor de textos legales, Norma 43 a Excel y generadores de política de privacidad, aviso legal y cookies. Gratis y sin registro.",
     url, jsonld: [crumbLd("Herramientas"), { "@context": "https://schema.org", "@type": "ItemList", itemListElement: TOOLS.map((t, i) => ({ "@type": "ListItem", position: i + 1, url: DOMAIN + toolUrl(t), name: t.name })) }],
   });
   const body = `${header("tools")}
@@ -445,7 +607,7 @@ function home() {
   });
   const chips = [["Política de privacidad", "política de privacidad"], ["Revisar contrato", "revisar contrato"], ["Aviso legal", "aviso legal"], ["Entender una cláusula", "entender clausula"], ["Cookies", "cookies"], ["Inquilino moroso", "inquilino no paga"]];
   const [lead, ...rest] = TOOLS;
-  const SNIP = {"traductor-legal": "«Sin perjuicio de lo anterior» → <mark>Aun así</mark>", "generador-politica-privacidad": "Responsable: <mark>Talleres Martín, S.L.</mark> · CIF B14000000", "generador-aviso-legal": "Titular: <mark>tu empresa</mark>, con NIF, domicilio y registro", "generador-politica-cookies": "_ga · Google Analytics · Analítica · <mark>2 años</mark>"};
+  const SNIP = {"traductor-legal": "«Sin perjuicio de lo anterior» → <mark>Aun así</mark>", "norma-43-a-excel": "Saldo inicial + haber − debe = <mark>saldo final</mark>", "generador-politica-privacidad": "Responsable: <mark>Talleres Martín, S.L.</mark> · CIF B14000000", "generador-aviso-legal": "Titular: <mark>tu empresa</mark>, con NIF, domicilio y registro", "generador-politica-cookies": "_ga · Google Analytics · Analítica · <mark>2 años</mark>"};
   const body = `${header("home")}
 <main id="main">
   <section class="desk">
@@ -465,7 +627,7 @@ function home() {
 
   <section class="tools-home">
     <div class="wrap">
-      <div class="sec-head"><h2>Cinco herramientas gratis, sin registro</h2><p>Para lo que más se repite en un negocio: entender lo que firmas y tener la web en regla.</p></div>
+      <div class="sec-head"><h2>Seis herramientas gratis, sin registro</h2><p>Para lo que más se repite en un negocio: entender lo que firmas, tener la web en regla y revisar los movimientos del banco.</p></div>
       <div class="pair-grid">
         <a class="feature-tool" href="${toolUrl(lead)}" data-cta="home-${lead.slug}">
           <div class="clause" aria-hidden="true">
@@ -550,4 +712,5 @@ write("index.html", home());
 write("herramientas/index.html", toolsIndex());
 for (const s of Object.keys(GEN)) write(`herramientas/${s}.html`, genPage(s));
 for (const s of Object.keys(AI)) write(`herramientas/${s}.html`, aiPage(s));
-console.log("OK: index.html, herramientas/index.html y", Object.keys(GEN).length + Object.keys(AI).length, "herramientas");
+write("herramientas/norma-43-a-excel.html", n43Page());
+console.log("OK: index.html, herramientas/index.html y", Object.keys(GEN).length + Object.keys(AI).length + 1, "herramientas");

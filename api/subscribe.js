@@ -15,7 +15,7 @@ module.exports = async (req, res) => {
   if (!consent) { res.status(400).json({ ok: false, error: 'Necesitamos tu consentimiento para enviarte las alertas.' }); return; }
 
   try {
-    await upsertContact(email, { CONSENTIMIENTO: 'alertas-normativas' }, source);
+    await upsertContact(email, { CONSENTIMIENTO: source.startsWith('espera-') ? 'lista-espera' : 'alertas-normativas' }, source);
     res.status(200).json({ ok: true });
   } catch (e) {
     if (e.code === 'not_configured') { res.status(503).json({ ok: false, error: 'not_configured' }); return; }

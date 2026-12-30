@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Norma 43 a Excel gratis: visor y validador de ficheros N43 | Asesorfy</title>
+<meta name="description" content="Abre el fichero Norma 43 (Cuaderno 43) de tu banco, comprueba que los totales y el saldo cuadran y descárgalo en Excel o CSV. Gratis, sin registro y sin subir el fichero.">
+<link rel="canonical" href="https://asesorfy.app/herramientas/norma-43-a-excel">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Asesorfy">
+<meta property="og:title" content="Norma 43 a Excel gratis: visor y validador de ficheros N43 | Asesorfy">
+<meta property="og:description" content="Abre el fichero Norma 43 (Cuaderno 43) de tu banco, comprueba que los totales y el saldo cuadran y descárgalo en Excel o CSV. Gratis, sin registro y sin subir el fichero.">
+<meta property="og:url" content="https://asesorfy.app/herramientas/norma-43-a-excel">
+<meta property="og:image" content="https://asesorfy.app/assets/og-asesorfy.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Norma 43 a Excel","url":"https://asesorfy.app/herramientas/norma-43-a-excel","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"es-ES","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":"https://asesorfy.app/#organization"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué es un fichero Norma 43?","acceptedAnswer":{"@type":"Answer","text":"Es el formato estándar de la banca española para enviar los movimientos de una cuenta corriente: un fichero de texto con registros de 80 caracteres, definido en el Cuaderno 43 de la AEB, la CECA y la UNACC. Los programas de contabilidad lo usan para importar extractos y conciliar el banco sin teclear apuntes."}},{"@type":"Question","name":"¿Se sube mi fichero a algún servidor?","acceptedAnswer":{"@type":"Answer","text":"No. El fichero se lee y se valida dentro de tu navegador, y el Excel también se genera ahí. Asesorfy no recibe ni guarda tus movimientos bancarios."}},{"@type":"Question","name":"¿Qué significa que el fichero no cuadra?","acceptedAnswer":{"@type":"Answer","text":"Que lo que declara el propio fichero no coincide con sus movimientos: el número de apuntes o los totales del debe y del haber del registro 33, el saldo final frente a saldo inicial más haber menos debe, o el número de registros del 88. Suele pasar cuando el fichero se ha editado a mano, se ha cortado al copiarlo o junta periodos distintos."}},{"@type":"Question","name":"¿Qué extensión tiene un fichero Norma 43?","acceptedAnswer":{"@type":"Answer","text":"Depende del banco: .n43, .txt, .q43, .aeb o incluso sin extensión. Lo que importa es el contenido: líneas de texto de 80 caracteres que empiezan por 11, 22, 23, 24, 33 u 88."}},{"@type":"Question","name":"¿El Excel sirve para importar en mi programa de contabilidad?","acceptedAnswer":{"@type":"Answer","text":"Si tu programa importa Norma 43 directamente, usa el fichero original del banco: el Excel sirve para revisarlo, buscar un movimiento, conciliar o preparar una importación en programas que leen hojas de cálculo. Incluye fecha de operación, fecha valor, conceptos, importe con signo, debe, haber y saldo después de cada apunte."}},{"@type":"Question","name":"¿Puedo convertir un extracto en PDF a Norma 43?","acceptedAnswer":{"@type":"Answer","text":"Con esta herramienta no: necesita el fichero Norma 43 que genera el banco. Estamos preparando un convertidor de extractos en PDF a Norma 43 y Excel; si te interesa, déjanos tu email en esta página y te avisamos."}},{"@type":"Question","name":"¿Por qué salen mal las eñes o las tildes?","acceptedAnswer":{"@type":"Answer","text":"El cuaderno pide texto ASCII con el código de página 850 de MS-DOS, pero cada banco lo genera a su manera. La herramienta detecta UTF-8, Windows-1252 y el código 850, y elige el que da texto legible."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Cómo convertir un fichero Norma 43 a Excel","step":[{"@type":"HowToStep","name":"Descarga el fichero","text":"Descarga los movimientos de la cuenta en formato Norma 43 desde la banca online de empresa."},{"@type":"HowToStep","name":"Ábrelo en la herramienta","text":"Arrástralo a la herramienta o elígelo desde tu ordenador. Se lee en el navegador, sin subirlo."},{"@type":"HowToStep","name":"Revisa la validación","text":"Comprueba que la estructura, los totales del debe y del haber y el saldo final cuadran."},{"@type":"HowToStep","name":"Descarga el Excel","text":"Descarga los movimientos en Excel (.xlsx) o CSV, con fechas, conceptos, importes y saldo."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://asesorfy.app/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://asesorfy.app/herramientas"},{"@type":"ListItem","position":3,"name":"Norma 43 a Excel","item":"https://asesorfy.app/herramientas/norma-43-a-excel"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/brand.css?v=20261113">
+<link rel="stylesheet" href="/assets/site.css?v=20261113">
+<link rel="icon" href="/assets/asesorfy-mark.svg" type="image/svg+xml">
+<style>
+.n43-in{max-width:none}
+.n43-drop{border:2px dashed var(--line-2);border-radius:var(--radius);padding:34px 20px;text-align:center;background:var(--bg-soft);transition:background .15s,border-color .15s}
+.n43-drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.n43-drop p{margin:10px 0 0;color:var(--muted);font-size:14px}
+.n43-alt{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.n43-in textarea{width:100%;margin-top:14px;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line-2);border-radius:10px;padding:12px;white-space:pre;overflow:auto}
+.n43-out{margin-top:22px;margin-bottom:64px}
+.n43-status{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:12px;border:1px solid}
+.n43-status span{font-size:13px;color:var(--muted);word-break:break-all}
+.n43-status.ok{background:#ecf7f1;border-color:#b7e0c9}.n43-status.ok b{color:var(--ok)}
+.n43-status.warn{background:#fff6ea;border-color:#f6d3a8}.n43-status.warn b{color:var(--warn)}
+.n43-status.err{background:#fdeeed;border-color:#f3c1bc}.n43-status.err b{color:var(--bad)}
+.n43-alert{padding:14px 16px;border-radius:12px;background:#fdeeed;border:1px solid #f3c1bc;font-size:14.5px}
+.n43-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.n43-accounts{display:grid;gap:12px}
+.n43-acc{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.n43-acc-h{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}.n43-acc-h span{font-size:13px;color:var(--muted)}
+.n43-acc dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0}
+.n43-acc dt{font-size:12px;color:var(--muted)}.n43-acc dd{margin:2px 0 0;font-weight:600;font-variant-numeric:tabular-nums}
+.n43-acc small{font-weight:600;font-size:11.5px}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+.n43-h{font-family:var(--serif);font-size:19px;margin:24px 0 10px}
+.n43-issues{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.n43-issues li{font-size:14px;padding:9px 12px;border-radius:9px;background:var(--bg-soft);border-left:3px solid var(--line-2)}
+.n43-issues li span{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:2px}
+.n43-issues li.error{border-left-color:var(--bad)}.n43-issues li.error span{color:var(--bad)}
+.n43-issues li.warn{border-left-color:var(--warn)}.n43-issues li.warn span{color:var(--warn)}
+.n43-issues li.ok{border-left-color:var(--ok)}.n43-issues li.ok span{color:var(--ok)}
+.n43-table{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.n43-table table,.n43-spec{width:100%;border-collapse:collapse;font-size:13.5px}
+.n43-table th,.n43-table td,.n43-spec th,.n43-spec td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.n43-table th,.n43-spec th{background:var(--bg-soft);font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+.n43-table td{white-space:nowrap}.n43-table td:nth-child(3){white-space:normal;min-width:260px}
+.n43-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.n43-c{display:block;font-size:11.5px;color:var(--muted)}
+.n43-sep td{background:var(--bg-tint);font-weight:600}
+.n43-spec code{font-weight:700}
+.n43-prose{max-width:760px}.n43-prose p,.n43-prose li{font-size:15.5px;line-height:1.65}
+.n43-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;padding:0;list-style:none;font-size:14.5px}
+@media (max-width:720px){.n43-acc dl{grid-template-columns:repeat(2,minmax(0,1fr))}.n43-cols{grid-template-columns:1fr}}
+</style>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/posthog-analytics.js"></script>
+<script defer src="/newsletter.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap bar">
+    <a href="/" class="brand" aria-label="Asesorfy, inicio"><img class="brand-mark" src="/assets/asesorfy-mark.svg" alt="" width="32" height="32"><span class="brand-name">Asesor<span class="brand-accent">fy</span></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir el menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="links" id="nav" aria-label="Principal">
+      <a href="/herramientas" aria-current="page">Herramientas</a>
+      <a href="/documentos.html">Documentos</a>
+      <a href="/alquiler.html">Alquiler</a>
+      <a href="/blog.html">Guías</a>
+      <a href="/sobre.html">Sobre Asesorfy</a>
+      <a class="btn sm" href="/herramientas/revisar-contrato" data-cta="nav">Revisar un contrato</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Migas"><a href="/">Inicio</a> / <a href="/herramientas">Herramientas</a> / Norma 43 a Excel</nav>
+    <div class="page-head">
+      <h1>Norma 43 a Excel: visor y validador gratis</h1>
+      <p class="lede">Arrastra el fichero Norma 43 que descargas de la banca online. Te enseñamos los movimientos, comprobamos que los totales y el saldo cuadran, y lo descargas en Excel o CSV.</p>
+      <div class="facts"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gratis y sin registro</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>El fichero no sale de tu ordenador</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Según el Cuaderno 43 de la banca española</span></div>
+    </div>
+    <div class="panel n43-in" data-n43>
+      <div class="n43-drop">
+        <input type="file" id="n43file" accept=".n43,.txt,.q43,.aeb,.dat,.csb,text/plain" hidden>
+        <label for="n43file" class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Elegir fichero Norma 43</span></label>
+        <p>o arrástralo aquí · .n43, .txt, .q43, .aeb…</p>
+      </div>
+      <div class="n43-alt"><button type="button" class="btn sm ghost" data-n43-sample data-cta="n43-ejemplo">Probar con un fichero de ejemplo</button><button type="button" class="btn sm ghost" data-n43-paste>Pegar el contenido</button></div>
+      <textarea hidden rows="8" spellcheck="false" aria-label="Contenido del fichero Norma 43" placeholder="Pega aquí el contenido del fichero: líneas que empiezan por 11, 22, 23, 33 y 88…"></textarea>
+      <p class="note">El fichero se lee en tu navegador. No se envía a ningún servidor y Asesorfy no lo guarda.</p>
+    </div>
+    <div class="panel n43-out" data-n43-out hidden aria-live="polite"></div>
+  </div>
+  <section class="soft">
+    <div class="wrap n43-prose">
+      <div class="sec-head"><h2>Qué comprueba el validador</h2></div>
+      <ul>
+        <li><b>La estructura:</b> que cada cuenta empiece con un registro 11 y termine con un 33, que los movimientos (22) y sus complementarios (23 y 24) estén en su sitio y que el fichero cierre con un 88.</li>
+        <li><b>El formato de cada línea:</b> registros de 80 caracteres, fechas AAMMDD que existen, claves de debe y haber 1 o 2, e importes numéricos.</li>
+        <li><b>Los totales:</b> que el número de apuntes y la suma del debe y del haber coincidan con lo que declara el registro 33.</li>
+        <li><b>El saldo:</b> que saldo inicial + haber − debe dé exactamente el saldo final, al céntimo.</li>
+        <li><b>El recuento:</b> que el registro 88 indique el número real de registros del fichero.</li>
+        <li><b>Las fechas:</b> avisa si un movimiento queda fuera del periodo que indica la cabecera.</li>
+      </ul>
+      <p>Cada aviso indica la línea del fichero donde está el problema, para que puedas pedir al banco un fichero nuevo o corregirlo.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap n43-prose">
+      <div class="sec-head"><h2>Cómo es un fichero Norma 43 por dentro</h2></div>
+      <p>El Norma 43, también llamado Cuaderno 43, N43 o AEB 43, es el formato que acordaron los bancos españoles (AEB, CECA y UNACC) para entregar los movimientos de una cuenta corriente. Es un fichero de texto en el que cada línea es un registro de 80 caracteres, y los dos primeros dicen de qué tipo es. Los números entre paréntesis son las posiciones de cada dato.</p>
+      <div class="n43-table"><table class="n43-spec"><thead><tr><th>Código</th><th>Registro</th><th>Cuántos</th><th>Qué contiene</th></tr></thead><tbody>
+        <tr><td><code>11</code></td><td>Cabecera de cuenta</td><td>Una por cuenta</td><td>Entidad (3-6), oficina (7-10), cuenta (11-20), fechas inicial y final AAMMDD (21-32), signo y saldo inicial (33-47), divisa (48-50), modalidad (51) y nombre del titular (52-77).</td></tr><tr><td><code>22</code></td><td>Principal de movimientos</td><td>Uno por apunte</td><td>Oficina de origen (7-10), fecha de operación y fecha valor (11-22), concepto común (23-24) y propio (25-27), debe o haber (28), importe (29-42), documento y referencias (43-80).</td></tr><tr><td><code>23</code></td><td>Complementario de concepto</td><td>Hasta 5 por apunte, opcional</td><td>Código de dato 01 a 05 (3-4) y dos textos de 38 caracteres (5-42 y 43-80) con la descripción del movimiento.</td></tr><tr><td><code>24</code></td><td>Equivalencia de importe</td><td>Opcional</td><td>Solo si la operación se hizo en otra divisa: clave de la divisa de origen (5-7) e importe en esa divisa (8-21).</td></tr><tr><td><code>33</code></td><td>Final de cuenta</td><td>Una por cuenta</td><td>Número de apuntes y total del debe (21-39), del haber (40-58), signo y saldo final (59-73) y divisa (74-76).</td></tr><tr><td><code>88</code></td><td>Fin de fichero</td><td>Uno al final</td><td>Dieciocho nueves (3-20) y el número de registros del fichero sin contar el propio 88 (21-26).</td></tr>
+      </tbody></table></div>
+      <p>Los importes van sin coma y con dos decimales: <code>00000000184050</code> son 1.840,50 €. El signo no va en el importe, sino en una clave aparte: 1 es debe (cargo) y 2 es haber (abono). Un mismo fichero puede traer varias cuentas, cada una con su 11 y su 33.</p>
+      <h3>Conceptos comunes</h3>
+      <p>Cada movimiento lleva un concepto común de dos cifras, igual en todos los bancos, y un concepto propio de tres cifras que define cada entidad:</p>
+      <ul class="n43-cols"><li><code>01</code> Talones, reintegros</li><li><code>02</code> Abonarés, entregas, ingresos</li><li><code>03</code> Domiciliados, recibos, letras, pagos por su cuenta</li><li><code>04</code> Giros, transferencias, traspasos, cheques</li><li><code>05</code> Amortizaciones de préstamos, créditos, etc.</li><li><code>06</code> Remesas de efectos</li><li><code>07</code> Suscripciones, dividendos pasivos, canjes</li><li><code>08</code> Dividendos, cupones, prima de junta, amortizaciones</li><li><code>09</code> Operaciones de bolsa y compraventa de valores</li><li><code>10</code> Cheques gasolina</li><li><code>11</code> Cajero automático</li><li><code>12</code> Tarjetas de crédito y débito</li><li><code>13</code> Operaciones con el extranjero</li><li><code>14</code> Devoluciones e impagados</li><li><code>15</code> Nóminas y seguros sociales</li><li><code>16</code> Timbres, corretaje, póliza</li><li><code>17</code> Intereses, comisiones, custodia, gastos e impuestos</li><li><code>98</code> Anulaciones y correcciones de asiento</li><li><code>99</code> Varios</li></ul>
+    </div>
+  </section>
+  <section class="soft">
+    <div class="wrap n43-prose">
+      <div class="sec-head"><h2>Cómo conseguir el fichero Norma 43 de tu banco</h2></div>
+      <ol>
+        <li>Entra en la banca online de empresa o de autónomo y ve a la cuenta.</li>
+        <li>Busca la descarga de movimientos o de ficheros. Según el banco aparece como «Norma 43», «Cuaderno 43», «N43», «AEB 43» o «fichero para contabilidad».</li>
+        <li>Elige el periodo, normalmente un mes, y descárgalo.</li>
+      </ol>
+      <p>Si solo te deja descargar PDF o Excel, pregunta en tu oficina: el cuaderno prevé que el servicio se acuerde con el banco, y algunas entidades lo tienen que activar antes.</p>
+      <form class="lock" id="espera-pdf" data-newsletter="espera-convertidor-pdf-n43" data-nl-ok="Apuntado. Te escribiremos cuando puedas probar el convertidor." style="margin-top:22px">
+        <h3>¿Te llegan extractos en PDF?</h3>
+        <p>Estamos preparando un convertidor de extractos bancarios en PDF a Norma 43 y Excel, con cuadre de saldo, pensado para asesorías y despachos que reciben los extractos de sus clientes. Déjanos tu email y te avisamos cuando puedas probarlo.</p>
+        <div class="inline"><label class="field" style="margin:0;flex:1"><span class="hp">Email</span><input type="email" name="email" placeholder="tu@despacho.com" autocomplete="email" required></label><button class="btn" type="submit">Avisadme</button></div>
+        <label class="consent" style="margin-top:10px"><input type="checkbox" name="consent" required><span>Acepto que Asesorfy me escriba sobre el convertidor y novedades. Puedo darme de baja cuando quiera (<a href="/privacidad.html">privacidad</a>).</span></label>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p data-nl-msg style="display:none;margin:4px 0 0"></p>
+      </form>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><h2>Preguntas frecuentes</h2></div>
+      <div class="faq"><details><summary>¿Qué es un fichero Norma 43?</summary><p>Es el formato estándar de la banca española para enviar los movimientos de una cuenta corriente: un fichero de texto con registros de 80 caracteres, definido en el Cuaderno 43 de la AEB, la CECA y la UNACC. Los programas de contabilidad lo usan para importar extractos y conciliar el banco sin teclear apuntes.</p></details><details><summary>¿Se sube mi fichero a algún servidor?</summary><p>No. El fichero se lee y se valida dentro de tu navegador, y el Excel también se genera ahí. Asesorfy no recibe ni guarda tus movimientos bancarios.</p></details><details><summary>¿Qué significa que el fichero no cuadra?</summary><p>Que lo que declara el propio fichero no coincide con sus movimientos: el número de apuntes o los totales del debe y del haber del registro 33, el saldo final frente a saldo inicial más haber menos debe, o el número de registros del 88. Suele pasar cuando el fichero se ha editado a mano, se ha cortado al copiarlo o junta periodos distintos.</p></details><details><summary>¿Qué extensión tiene un fichero Norma 43?</summary><p>Depende del banco: .n43, .txt, .q43, .aeb o incluso sin extensión. Lo que importa es el contenido: líneas de texto de 80 caracteres que empiezan por 11, 22, 23, 24, 33 u 88.</p></details><details><summary>¿El Excel sirve para importar en mi programa de contabilidad?</summary><p>Si tu programa importa Norma 43 directamente, usa el fichero original del banco: el Excel sirve para revisarlo, buscar un movimiento, conciliar o preparar una importación en programas que leen hojas de cálculo. Incluye fecha de operación, fecha valor, conceptos, importe con signo, debe, haber y saldo después de cada apunte.</p></details><details><summary>¿Puedo convertir un extracto en PDF a Norma 43?</summary><p>Con esta herramienta no: necesita el fichero Norma 43 que genera el banco. Estamos preparando un convertidor de extractos en PDF a Norma 43 y Excel; si te interesa, déjanos tu email en esta página y te avisamos.</p></details><details><summary>¿Por qué salen mal las eñes o las tildes?</summary><p>El cuaderno pide texto ASCII con el código de página 850 de MS-DOS, pero cada banco lo genera a su manera. La herramienta detecta UTF-8, Windows-1252 y el código 850, y elige el que da texto legible.</p></details></div>
+      <p class="disclaimer"><b>Herramienta informativa.</b> Valida el fichero según el Cuaderno 43 «Información normalizada de cuenta corriente» (AEB, CECA y UNACC, versión de junio de 2012). Algunos bancos añaden variaciones propias; si un aviso no te cuadra, contrasta con tu banco. No sustituye la revisión de tu asesoría.</p>
+    </div>
+  </section>
+  <section class="soft">
+    <div class="wrap">
+      <div class="sec-head"><h2>Más herramientas gratis</h2></div>
+      <div class="related"><a href="/herramientas/revisar-contrato"><b>Revisor de contratos</b><span>Pega un contrato y descubre qué cláusulas te pueden perjudicar, qué falta y qué preguntar antes de firmar.</span></a><a href="/herramientas/traductor-legal"><b>Traductor legal</b><span>Condiciones, cláusulas o cartas oficiales explicadas parte por parte, en lenguaje claro.</span></a><a href="/herramientas/generador-politica-privacidad"><b>Generador de política de privacidad</b><span>Una política de privacidad para tu web adaptada al RGPD y a la LOPDGDD, lista para copiar.</span></a></div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a href="/" class="brand"><img class="brand-mark" src="/assets/asesorfy-mark.svg" alt="" width="32" height="32"><span class="brand-name">Asesor<span class="brand-accent">fy</span></span></a>
+        <p>Herramientas y documentos legales para empresas, autónomos y particulares en España. Información clara, no asesoramiento jurídico.</p>
+      </div>
+      <div><h4>Herramientas</h4><ul><li><a href="/herramientas/revisar-contrato">Revisar un contrato</a></li><li><a href="/herramientas/traductor-legal">Entender un texto legal</a></li><li><a href="/herramientas/norma-43-a-excel">Norma 43 a Excel</a></li><li><a href="/herramientas/generador-politica-privacidad">Política de privacidad</a></li><li><a href="/herramientas/generador-aviso-legal">Aviso legal</a></li><li><a href="/herramientas/generador-politica-cookies">Política de cookies</a></li></ul></div>
+      <div><h4>Documentos</h4><ul><li><a href="/generador.html#ovc-deuda">Kit Impago facturas</a></li><li><a href="/generador.html#ovc-impago">Kit Impago alquiler</a></li><li><a href="/generador.html#contrato-larga">Contrato de alquiler gratis</a></li><li><a href="/documentos.html">Todos los documentos</a></li></ul></div>
+      <div><h4>Asesorfy</h4><ul><li><a href="/blog.html">Guías</a></li><li><a href="/sobre.html">Quién está detrás</a></li><li><a href="/#contacto">Contacto</a></li><li><a href="mailto:hola@asesorfy.app">hola@asesorfy.app</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Asesorfy · Información orientativa, no asesoramiento jurídico</span><a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/condiciones.html">Condiciones</a><a href="/cookies.html">Cookies</a></div>
+  </div>
+</footer>
+<div id="ck-banner" style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0e1a2b;color:#dbe3ee;font-family:'Inter',system-ui,sans-serif;font-size:13.5px;padding:14px 18px;display:none;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;box-shadow:0 -6px 20px rgba(0,0,0,.25)"><span style="max-width:680px">Usamos cookies propias y de terceros (analítica y Stripe) para el funcionamiento del sitio y procesar pagos. <a href="/cookies.html" style="color:#9fc1e8">Más información</a>.</span><span style="display:flex;gap:8px"><button onclick="ckSet(0)" style="background:transparent;border:1px solid #3a4a60;color:#cdd8e6;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600;font-size:13px">Rechazar</button><button onclick="ckSet(1)" style="background:#1f5fa6;border:none;color:#fff;padding:8px 16px;border-radius:8px;cursor:pointer;font-weight:600;font-size:13px">Aceptar</button></span></div><script>function ckSet(v){try{localStorage.setItem('asesorfy_cookies',v?'accepted':'rejected');}catch(e){}var b=document.getElementById('ck-banner');if(b)b.style.display='none';}(function(){try{if(!localStorage.getItem('asesorfy_cookies')){var b=document.getElementById('ck-banner');if(b)b.style.display='flex';}}catch(e){}})();</script>
+<script src="/herramientas/herramientas.js?v=20261113" defer></script>
+<script src="/herramientas/norma43.js?v=20261113" defer></script>
+</body>
+</html>

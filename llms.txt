@@ -7,7 +7,7 @@ Productos (pago único, entrega en Word): contrato de larga duración 5,99 €, 
 ## Páginas principales
 
 - [Inicio: herramientas y documentos legales para empresas](https://asesorfy.app/index.html): Revisa contratos, traduce textos legales y crea la política de privacidad, el aviso legal y las cookies de tu web. Herramientas gratis y documentos para empresas, autónomos y particulares en España.
-- [Herramientas legales gratis](https://asesorfy.app/herramientas/index.html): Revisor de contratos con IA, traductor de textos legales y generadores de política de privacidad, aviso legal y cookies. Gratis y sin registro.
+- [Herramientas legales gratis](https://asesorfy.app/herramientas/index.html): Revisor de contratos con IA, traductor de textos legales, Norma 43 a Excel y generadores de política de privacidad, aviso legal y cookies. Gratis y sin registro.
 - [Revisor de contratos con IA (gratis)](https://asesorfy.app/herramientas/revisar-contrato.html): Pega tu contrato y descubre gratis, en lenguaje claro, qué cláusulas te pueden perjudicar, qué falta y qué preguntar antes de firmar.
 - [Traductor de textos legales a lenguaje claro (gratis)](https://asesorfy.app/herramientas/traductor-legal.html): Pega un contrato, unas condiciones o una carta oficial y te lo explicamos gratis parte por parte, en lenguaje claro: qué te obliga y qué te permite.
 - [Generador de política de privacidad (gratis)](https://asesorfy.app/herramientas/generador-politica-privacidad.html): Crea gratis la política de privacidad de tu web, adaptada al RGPD y a la LOPDGDD. Rellena el formulario y cópiala al momento. Sin registro.
